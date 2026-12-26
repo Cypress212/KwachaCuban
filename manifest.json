@@ -2,8 +2,9 @@
   "name": "Kwacha Cuban",
   "short_name": "Kwacha Cuban",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1120",
+  "background_color": "#059669",
   "theme_color": "#059669",
   "icons": [
     {
@@ -19,7 +20,7 @@
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
