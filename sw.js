@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kwacha-cuban-v60';
+const CACHE_NAME = 'kwacha-cuban-v61';
 const CORE_ASSETS = [
   './',
   './index.html',

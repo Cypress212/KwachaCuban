@@ -8,7 +8,7 @@ An offline-first personal wallet and transaction tracker for Malawi kwacha.
 - Record income and expenses, set balances, and edit or delete entries.
 - Confirm expenses that would take a wallet below zero.
 - Filter activity and period totals by date range, wallet, and transaction type.
-- Open **Settings** to switch light, dark, or system theme; check for updates; install the app; download a full JSON backup; restore a backup; or export transaction history to CSV.
+- Open **Settings** to switch light, dark, or system theme; choose Charcoal & Cobalt, Teal & Coral, or Plum & Copper colors; check for updates; install the app; download a full JSON backup; restore a backup; or export transaction history to CSV.
 - Read the [Privacy Policy](./privacy.html) and [Terms of Use](./terms.html).
 
 ## Data and privacy

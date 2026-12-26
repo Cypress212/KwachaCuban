@@ -26,6 +26,30 @@
       --gold:#73a9e8; --danger:#e39b91; --danger-soft:#422d2b; --shadow:0 14px 40px rgba(0,0,0,.24);
       color-scheme:dark;
     }
+    html[data-palette="teal"] {
+      --bg:#f6f3ee; --surface:#fffdfa; --surface-alt:#eaf0ed; --text:#243338;
+      --muted:#626f72; --line:#dfe5e2; --primary:#176b68; --primary-soft:#dceeed;
+      --hero:#176b68; --hero-text:#fff; --primary-ink:#fff;
+      --gold:#d27c69; --danger:#a74f4a; --danger-soft:#f6e9e5; --shadow:0 12px 34px rgba(36,51,56,.07);
+    }
+    html[data-theme="dark"][data-palette="teal"] {
+      --bg:#151c1d; --surface:#202b2c; --surface-alt:#293637; --text:#eff5f4;
+      --muted:#b0c1c0; --line:#3c4c4d; --primary:#75c6bf; --primary-soft:#263c3c;
+      --hero:#203839; --hero-text:#f1f8f7; --primary-ink:#142a29;
+      --gold:#d99583; --danger:#e6a19b; --danger-soft:#452f30; --shadow:0 14px 40px rgba(0,0,0,.24);
+    }
+    html[data-palette="plum"] {
+      --bg:#f5f1f5; --surface:#fffaff; --surface-alt:#eee7ef; --text:#352d39;
+      --muted:#716878; --line:#e4dce6; --primary:#684b70; --primary-soft:#eee5f1;
+      --hero:#684b70; --hero-text:#fff; --primary-ink:#fff;
+      --gold:#bd895d; --danger:#a74f4a; --danger-soft:#f6e9e5; --shadow:0 12px 34px rgba(53,45,57,.07);
+    }
+    html[data-theme="dark"][data-palette="plum"] {
+      --bg:#1b1720; --surface:#27222d; --surface-alt:#322b38; --text:#f3edf5;
+      --muted:#c1b4c8; --line:#494052; --primary:#d3a6df; --primary-soft:#42344c;
+      --hero:#382d40; --hero-text:#f7f0fa; --primary-ink:#271c2a;
+      --gold:#cf9c71; --danger:#e6a19b; --danger-soft:#452f30; --shadow:0 14px 40px rgba(0,0,0,.24);
+    }
     *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(178,139,80,.09),transparent 50%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
     button,input,select{font:inherit} button{cursor:pointer}
     .app{max-width:1160px;margin:auto;padding:34px 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--line)}
@@ -125,6 +149,10 @@
           <div class="setting-copy"><strong>Theme</strong><small>Choose how Kwacha Cuban looks.</small></div>
           <select id="themeSelect" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
         </div>
+        <div class="setting-row">
+          <div class="setting-copy"><strong>Color palette</strong><small>Choose the colors used in the app.</small></div>
+          <select id="paletteSelect" aria-label="Color palette"><option value="charcoal">Charcoal &amp; Cobalt</option><option value="teal">Teal &amp; Coral</option><option value="plum">Plum &amp; Copper</option></select>
+        </div>
       </section>
       <section class="settings-group">
         <h3>Your data</h3>
@@ -177,8 +205,9 @@
     let walletBalances=parseStored('commander_v4_wallets',{"Cash":0,"Airtel Money":0,"Mpamba":0});
     let expenses=parseStored('commander_v4_ledger',[]);
     let income=parseStored('commander_v4_income',[]);
-    const APP_VERSION='1.0.0';
+    const APP_VERSION='1.1.0';
     const SITE_URL='https://cypress212.github.io/KwachaCuban/';
+    const PALETTES=['charcoal','teal','plum'];
     let transactionType='expense',deferredPrompt=null,toastTimer=null,editingTransaction=null,serviceWorkerRegistration=null;
     const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
     const formatMK=v=>`MK ${Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})}`;
@@ -186,9 +215,25 @@
     function applyTheme(theme=preferredTheme()){
       const effective=theme==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;
       document.documentElement.setAttribute('data-theme',effective);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content',effective==='dark'?'#151a21':'#eff1f3');
       document.getElementById('themeSelect').value=theme;
       safeSet('commander_v4_theme',theme);
+      updateThemeColor(effective);
+    }
+    function updateThemeColor(theme=document.documentElement.getAttribute('data-theme')){
+      const palette=document.documentElement.getAttribute('data-palette');
+      const colors={
+        charcoal:{light:'#eff1f3',dark:'#151a21'},
+        teal:{light:'#f6f3ee',dark:'#151c1d'},
+        plum:{light:'#f5f1f5',dark:'#1b1720'}
+      };
+      document.querySelector('meta[name="theme-color"]').setAttribute('content',colors[palette][theme]);
+    }
+    function applyPalette(palette=safeGet('commander_v4_palette','charcoal')){
+      const selected=PALETTES.includes(palette)?palette:'charcoal';
+      document.documentElement.setAttribute('data-palette',selected);
+      document.getElementById('paletteSelect').value=selected;
+      safeSet('commander_v4_palette',selected);
+      updateThemeColor();
     }
     function adjustWallet(wallet,delta){
       const name=Object.prototype.hasOwnProperty.call(walletBalances,wallet)?wallet:'Cash';
@@ -431,6 +476,7 @@
     document.getElementById('settingsBtn').addEventListener('click',()=>document.getElementById('settingsDialog').showModal());
     document.getElementById('closeSettings').addEventListener('click',()=>document.getElementById('settingsDialog').close());
     document.getElementById('themeSelect').addEventListener('change',event=>applyTheme(event.target.value));
+    document.getElementById('paletteSelect').addEventListener('change',event=>applyPalette(event.target.value));
     document.getElementById('projectWebsite').href=SITE_URL;
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{
       if(preferredTheme()==='system')applyTheme('system');
@@ -492,7 +538,7 @@
     document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').hidden=true});
     document.getElementById('checkUpdatesBtn').addEventListener('click',checkForUpdates);
     document.getElementById('appVersion').textContent=APP_VERSION;
-    applyTheme(preferredTheme());render();
+    applyPalette();applyTheme(preferredTheme());render();
     if('serviceWorker'in navigator){
       const hadController=Boolean(navigator.serviceWorker.controller);
       navigator.serviceWorker.addEventListener('controllerchange',()=>{
