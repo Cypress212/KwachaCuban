@@ -121,8 +121,6 @@
     }
     .icon-btn:active,.btn:active,.segmented button:active{transform:scale(.97)}
     .tx{
-      content-visibility:auto;
-      contain-intrinsic-size:auto 66px;
       transition:transform .18s cubic-bezier(.16,1,.3,1),opacity .18s ease;
     }
     .toast{transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.34,1.36,.64,1)}
@@ -383,6 +381,20 @@
     }
     let lastWaveTime=0,wavePhaseTime=0;
     const anyDialogOpen=()=>Boolean(document.querySelector('dialog[open]'));
+    let scrollCooldownTimer=0;
+    const isScrolling=()=>Boolean(scrollCooldownTimer);
+    window.addEventListener('scroll',()=>{
+      if(waveMode==='off'||reducedMotion())return;
+      if(waveRaf){cancelAnimationFrame(waveRaf);waveRaf=0}
+      clearTimeout(scrollCooldownTimer);
+      scrollCooldownTimer=setTimeout(()=>{
+        scrollCooldownTimer=0;
+        if(!document.hidden&&!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){
+          lastWaveTime=0;
+          waveRaf=requestAnimationFrame(drawWaves);
+        }
+      },120);
+    },{passive:true});
     function resizeWaveCanvas(){
       const dpr=Math.min(window.devicePixelRatio||1,1.25);
       waveCanvas.width=Math.floor(window.innerWidth*dpr);
@@ -390,7 +402,7 @@
       waveCtx.setTransform(dpr,0,0,dpr,0,0);
     }
     function drawWaves(now){
-      if(waveMode==='off'||reducedMotion()||document.hidden||anyDialogOpen()){waveRaf=0;lastWaveTime=0;return}
+      if(waveMode==='off'||reducedMotion()||document.hidden||anyDialogOpen()||isScrolling()){waveRaf=0;lastWaveTime=0;return}
       if(!lastWaveTime)lastWaveTime=now;
       const dt=Math.min((now-lastWaveTime)/1000,0.05);
       lastWaveTime=now;
@@ -714,7 +726,14 @@
     document.getElementById('cancelEdit').addEventListener('click',()=>{editingTransaction=null;document.getElementById('editDialog').close()});
     ['settingsDialog','balanceDialog','editDialog','confirmDialog'].forEach(id=>document.getElementById(id).addEventListener('close',()=>{if(id==='editDialog')editingTransaction=null;if(!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){lastWaveTime=0;waveRaf=requestAnimationFrame(drawWaves)}}));
     document.getElementById('toastAction').addEventListener('click',()=>{const fn=toastAction;toastAction=null;if(fn)fn()});
-    document.getElementById('reloadUpdateBtn').addEventListener('click',()=>{if(pendingWorker)pendingWorker.postMessage({type:'SKIP_WAITING'});window.location.reload()});
+    document.getElementById('reloadUpdateBtn').addEventListener('click',()=>{
+      if(!pendingWorker||!('serviceWorker'in navigator)){window.location.reload();return;}
+      let reloaded=false;
+      const doReload=()=>{if(reloaded)return;reloaded=true;window.location.reload();};
+      navigator.serviceWorker.addEventListener('controllerchange',doReload,{once:true});
+      pendingWorker.postMessage({type:'SKIP_WAITING'});
+      setTimeout(doReload,1200);
+    });
     document.getElementById('txForm').addEventListener('submit',async e=>{
       e.preventDefault();
       const desc=document.getElementById('txDesc').value.trim(),amount=Number(document.getElementById('txAmt').value),wallet=document.getElementById('txWallet').value;
@@ -735,7 +754,7 @@
     document.getElementById('appVersion').textContent=APP_VERSION;
 
 
-    // Smooth WAAPI disclosure animations for <details> (single-frame, zero stutter)
+    // Compositor-friendly WAAPI disclosure animations for <details> (no height layout thrash)
     function animateDetails(details, panelSelector){
       const summary=details.querySelector('summary');
       const panel=details.querySelector(panelSelector);
@@ -746,27 +765,21 @@
         e.preventDefault();
         if(anim){anim.cancel();anim=null}
         const isOpen=details.hasAttribute('open');
-        panel.style.overflow='hidden';
         if(!isOpen){
           details.setAttribute('open','');
-          panel.style.height='auto';
-          const targetH=panel.scrollHeight;
-          const keyframes=[
-            {height:'0px',opacity:0,transform:'translate3d(0,-4px,0)'},
-            {height:targetH+'px',opacity:1,transform:'translate3d(0,0,0)'}
-          ];
-          anim=panel.animate(keyframes,{duration:220,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
-          const finish=()=>{panel.style.height='';panel.style.overflow='';anim=null};
+          anim=panel.animate([
+            {clipPath:'inset(0 0 100% 0)',opacity:0,transform:'translate3d(0,-6px,0)'},
+            {clipPath:'inset(0 0 0% 0)',opacity:1,transform:'translate3d(0,0,0)'}
+          ],{duration:220,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
+          const finish=()=>{panel.style.clipPath='';anim=null};
           anim.onfinish=finish;
           anim.oncancel=finish;
         }else{
-          const startH=panel.scrollHeight;
-          const keyframes=[
-            {height:startH+'px',opacity:1,transform:'translate3d(0,0,0)'},
-            {height:'0px',opacity:0,transform:'translate3d(0,-4px,0)'}
-          ];
-          anim=panel.animate(keyframes,{duration:170,easing:'cubic-bezier(0.4, 0, 0.2, 1)'});
-          const finish=()=>{details.removeAttribute('open');panel.style.height='';panel.style.overflow='';anim=null};
+          anim=panel.animate([
+            {clipPath:'inset(0 0 0% 0)',opacity:1,transform:'translate3d(0,0,0)'},
+            {clipPath:'inset(0 0 100% 0)',opacity:0,transform:'translate3d(0,-6px,0)'}
+          ],{duration:170,easing:'cubic-bezier(0.4, 0, 0.2, 1)'});
+          const finish=()=>{details.removeAttribute('open');panel.style.clipPath='';anim=null};
           anim.onfinish=finish;
           anim.oncancel=finish;
         }
