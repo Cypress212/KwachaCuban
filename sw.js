@@ -1,4 +1,4 @@
-const CACHE_NAME = 'commander-cache-v50';
+const CACHE_NAME = 'commander-cache-v51';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -18,7 +18,7 @@ self.addEventListener('install', (event) => {
       await Promise.allSettled(
         CORE_ASSETS.map(async (url) => {
           try {
-            const res = await fetch(url);
+            const res = await fetch(url, { cache: 'reload' });
             if (res && res.ok) {
               await cache.put(url, res);
             }
@@ -48,15 +48,11 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            return caches.delete(cache);
-          }
-        })
-      );
-    })
+    caches.keys().then((cacheNames) =>
+      Promise.all(
+        cacheNames.map((cache) => (cache !== CACHE_NAME ? caches.delete(cache) : null))
+      )
+    )
   );
   return self.clients.claim();
 });
@@ -89,6 +85,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network-first for same-origin navigations/assets so updates land cleanly, with offline fallback
   event.respondWith(
     fetch(event.request)
       .then((res) => {
@@ -98,6 +95,12 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') return caches.match('./index.html');
+          return new Response('', { status: 503, statusText: 'Offline' });
+        })
+      )
   );
 });
