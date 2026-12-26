@@ -1,11 +1,12 @@
-const CACHE_NAME = 'kwacha-cuban-v55';
+const CACHE_NAME = 'kwacha-cuban-v59';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './icon-512-maskable.png'
+  './icon-512-maskable.png',
+  './kwacha-coin.svg'
 ];
 const CDN_ASSETS = [];
 

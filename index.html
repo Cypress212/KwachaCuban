@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kwacha Cuban</title>
-  <meta name="theme-color" content="#f5f2eb" />
+  <meta name="theme-color" content="#eff1f3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
@@ -14,16 +14,16 @@
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
   <style>
     :root {
-      --bg:#f5f2eb; --surface:#fffdf8; --surface-alt:#f0ece2; --text:#202a35;
-      --muted:#77756f; --line:#e5dfd2; --primary:#294153; --primary-soft:#e7edf0;
-      --hero:#294153; --hero-text:#fff; --primary-ink:#fff;
-      --gold:#b28b50; --danger:#a74f4a; --danger-soft:#f6e9e5; --shadow:0 12px 34px rgba(48,43,32,.055);
+      --bg:#eff1f3; --surface:#fff; --surface-alt:#e9edf1; --text:#262e38;
+      --muted:#657180; --line:#dce1e7; --primary:#35404d; --primary-soft:#e0e8f4;
+      --hero:#35404d; --hero-text:#fff; --primary-ink:#fff;
+      --gold:#3978c7; --danger:#a74f4a; --danger-soft:#f6e9e5; --shadow:0 12px 34px rgba(38,46,56,.07);
     }
     html[data-theme="dark"] {
-      --bg:#171b1e; --surface:#20262a; --surface-alt:#272e31; --text:#f1eee7;
-      --muted:#b2aea4; --line:#3a4143; --primary:#d8c5a0; --primary-soft:#38372f;
-      --hero:#26343a; --hero-text:#f1eee7; --primary-ink:#24211b;
-      --gold:#d0ad70; --danger:#e39b91; --danger-soft:#422d2b; --shadow:0 14px 40px rgba(0,0,0,.2);
+      --bg:#151a21; --surface:#202731; --surface-alt:#28313d; --text:#eff3f8;
+      --muted:#b0bac8; --line:#3a4655; --primary:#83b6f2; --primary-soft:#26374b;
+      --hero:#202b3b; --hero-text:#f1f5fa; --primary-ink:#172231;
+      --gold:#73a9e8; --danger:#e39b91; --danger-soft:#422d2b; --shadow:0 14px 40px rgba(0,0,0,.24);
       color-scheme:dark;
     }
     *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(178,139,80,.09),transparent 50%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -148,7 +148,7 @@
     const formatMK=v=>`MK ${Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})}`;
     function applyTheme(theme){
       document.documentElement.setAttribute('data-theme',theme);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content',theme==='dark'?'#171b1e':'#f5f2eb');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content',theme==='dark'?'#151a21':'#eff1f3');
       document.getElementById('themeToggle').textContent=theme==='dark'?'☀':'◐';
       safeSet('commander_v4_theme',theme);
     }
