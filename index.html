@@ -67,8 +67,9 @@
     .wallet-negative strong,.balance-warning{color:var(--danger)}.balance-warning{font-size:11px;font-weight:700}
     .filters{align-items:flex-end;flex-wrap:wrap}.filters select{min-width:116px}.date-range{display:flex;align-items:flex-end;gap:8px}.date-range label,.balance-form label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.date-range input{width:138px;min-height:36px;padding:0 8px;font-size:12px}.date-range .btn{min-height:36px;padding:0 10px;font-size:11px}
     .dialog{width:min(420px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.25)}.dialog::backdrop{background:rgba(16,23,27,.48);backdrop-filter:blur(3px)}.balance-form{display:grid;gap:14px;padding:24px}.balance-form h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600}.balance-form p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.balance-form input,.balance-form select{min-height:44px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
-    .settings-dialog{width:min(560px,calc(100% - 28px));max-height:min(86vh,780px);overflow:auto}.settings-content{padding:24px}.settings-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}.settings-header h2{margin:0;font:600 24px Georgia,"Times New Roman",serif}.settings-header p{margin:5px 0 0;color:var(--muted);font-size:12px}.settings-close{flex:none}
-    .settings-group{margin:18px 0}.settings-group h3{margin:0 0 8px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 0;border-top:1px solid var(--line)}.setting-copy strong{display:block;font-size:13px}.setting-copy small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.35}.setting-row select{width:136px;min-height:38px}.setting-row .btn{flex:none;min-height:37px;padding:0 11px;font-size:12px}.settings-links{display:flex;flex-wrap:wrap;gap:9px}.settings-links a{color:var(--primary);font-size:12px;font-weight:700;text-underline-offset:3px}.update-status{min-height:16px;margin:7px 0 0;color:var(--muted);font-size:11px}
+    .settings-dialog{width:min(500px,calc(100% - 24px));max-height:min(84vh,720px);max-height:min(84dvh,720px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.settings-content{padding:20px 22px 22px}.settings-header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-20px -22px 8px;padding:18px 22px 14px;background:var(--surface);border-bottom:1px solid var(--line)}.settings-header h2{margin:0;font:600 23px Georgia,"Times New Roman",serif}.settings-header p{margin:4px 0 0;color:var(--muted);font-size:11px}.settings-close{flex:none}
+    .settings-group{margin:0;border-bottom:1px solid var(--line)}.settings-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none;user-select:none}.settings-group>summary::-webkit-details-marker{display:none}.settings-group>summary::after{content:"+";color:var(--muted);font-size:19px;font-weight:400;line-height:1;transition:transform .15s}.settings-group[open]>summary::after{content:"−";color:var(--primary)}.settings-group>summary h3{margin:0;font-size:13px;font-weight:750;letter-spacing:.01em}.settings-group[open]>summary{color:var(--primary)}.settings-panel{padding:0 0 10px}
+    .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.setting-copy strong{display:block;font-size:12px}.setting-copy small{display:block;margin-top:2px;color:var(--muted);font-size:10px;line-height:1.3}.setting-row select{width:176px;min-height:36px}.setting-row .btn{flex:none;min-height:35px;padding:0 11px;font-size:11px}.settings-links{display:flex;flex-wrap:wrap;gap:8px}.settings-links a{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:var(--primary);font-size:11px;font-weight:700;text-decoration:none}.settings-links a:hover{border-color:var(--primary);background:var(--primary-soft)}.update-status{min-height:0;margin:4px 0 0;color:var(--muted);font-size:10px}
     #installBtn:not([hidden])+#installUnavailable{display:none}
     .edit-btn{border:0;background:transparent;color:var(--primary);width:34px;height:36px;border-radius:7px;font-size:16px}.edit-btn:hover{background:var(--primary-soft)}
     .file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -81,7 +82,7 @@
     [hidden]{display:none!important}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
     @media(max-width:800px){.app{padding:16px}.topbar{margin-bottom:18px}.brand p{display:none}.summary,.quick{grid-column:span 12}.summary{grid-template-columns:1.3fr 1fr 1fr}.summary-main{padding:18px}.summary-main strong{font-size:32px}.wallet-grid{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:560px){.brand img{width:42px;height:42px}.brand h1{font-size:17px}.summary{grid-template-columns:1fr 1fr}.summary-main{grid-column:span 2}.metric{border-left:0;border-top:1px solid var(--line)}.metric:last-child{border-left:1px solid var(--line)}.wallet-grid{grid-template-columns:1fr}.wallet{min-height:104px}.form-row,.submit-row{grid-template-columns:1fr}.activity-heading{align-items:flex-start;flex-direction:column}.filters{width:100%;align-items:stretch}.filters select{width:100%}.date-range{display:grid;grid-template-columns:1fr 1fr}.date-range input{width:100%}.date-range .btn{grid-column:1/-1}.tx{grid-template-columns:36px minmax(0,1fr) auto 30px 30px;gap:5px}.tx-main span{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actions{gap:5px}.actions .btn{width:34px;padding:0;display:grid;place-items:center;font-size:11px}.actions .btn .action-label{display:none}.topbar{gap:8px}}
+    @media(max-width:560px){.brand img{width:42px;height:42px}.brand h1{font-size:17px}.summary{grid-template-columns:1fr 1fr}.summary-main{grid-column:span 2}.metric{border-left:0;border-top:1px solid var(--line)}.metric:last-child{border-left:1px solid var(--line)}.wallet-grid{grid-template-columns:1fr}.wallet{min-height:104px}.form-row,.submit-row{grid-template-columns:1fr}.activity-heading{align-items:flex-start;flex-direction:column}.filters{width:100%;align-items:stretch}.filters select{width:100%}.date-range{display:grid;grid-template-columns:1fr 1fr}.date-range input{width:100%}.date-range .btn{grid-column:1/-1}.tx{grid-template-columns:36px minmax(0,1fr) auto 30px 30px;gap:5px}.tx-main span{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actions{gap:5px}.actions .btn{width:34px;padding:0;display:grid;place-items:center;font-size:11px}.actions .btn .action-label{display:none}.topbar{gap:8px}.settings-content{padding:18px}.settings-header{margin:-18px -18px 6px;padding:15px 18px 12px}.setting-row{gap:8px}.setting-row select{width:150px;flex:none}.setting-copy{min-width:0}.setting-copy strong{font-size:11px}}
   </style>
 </head>
 <body>
@@ -140,41 +141,48 @@
   <dialog id="settingsDialog" class="dialog settings-dialog" aria-labelledby="settingsTitle">
     <div class="settings-content">
       <div class="settings-header">
-        <div><h2 id="settingsTitle">Settings</h2><p>Personalize the app and manage your data.</p></div>
+        <div><h2 id="settingsTitle">Settings</h2><p>Preferences and app information</p></div>
         <button id="closeSettings" class="icon-btn settings-close" type="button" aria-label="Close settings">×</button>
       </div>
-      <section class="settings-group">
-        <h3>Appearance</h3>
-        <div class="setting-row">
-          <div class="setting-copy"><strong>Theme</strong><small>Choose how Kwacha Cuban looks.</small></div>
-          <select id="themeSelect" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      <details class="settings-group" open>
+        <summary><h3>Appearance</h3></summary>
+        <div class="settings-panel">
+          <div class="setting-row">
+            <div class="setting-copy"><strong>Theme</strong><small>System, light, or dark</small></div>
+            <select id="themeSelect" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><strong>Color palette</strong><small>Choose your app colors</small></div>
+            <select id="paletteSelect" aria-label="Color palette"><option value="charcoal">Charcoal &amp; Cobalt</option><option value="teal">Teal &amp; Coral</option><option value="plum">Plum &amp; Copper</option></select>
+          </div>
         </div>
-        <div class="setting-row">
-          <div class="setting-copy"><strong>Color palette</strong><small>Choose the colors used in the app.</small></div>
-          <select id="paletteSelect" aria-label="Color palette"><option value="charcoal">Charcoal &amp; Cobalt</option><option value="teal">Teal &amp; Coral</option><option value="plum">Plum &amp; Copper</option></select>
+      </details>
+      <details class="settings-group">
+        <summary><h3>Your data</h3></summary>
+        <div class="settings-panel">
+          <div class="setting-row"><div class="setting-copy"><strong>Backup</strong><small>Download all balances and transactions</small></div><button id="backupBtn" class="btn" type="button">Download</button></div>
+          <div class="setting-row"><div class="setting-copy"><strong>Restore</strong><small>Replace current data from a backup</small></div><button id="restoreBtn" class="btn" type="button">Choose file</button></div>
+          <input id="restoreFile" class="file-input" type="file" accept="application/json,.json" aria-label="Choose backup file" />
+          <div class="setting-row"><div class="setting-copy"><strong>Export transactions</strong><small>Save a spreadsheet-friendly CSV</small></div><button id="exportBtn" class="btn" type="button">Export CSV</button></div>
         </div>
-      </section>
-      <section class="settings-group">
-        <h3>Your data</h3>
-        <div class="setting-row"><div class="setting-copy"><strong>Full backup</strong><small>Download balances and all transaction history as JSON.</small></div><button id="backupBtn" class="btn" type="button">Download</button></div>
-        <div class="setting-row"><div class="setting-copy"><strong>Restore backup</strong><small>Import a Kwacha Cuban JSON backup. Current data will be replaced.</small></div><button id="restoreBtn" class="btn" type="button">Choose file</button></div>
-        <input id="restoreFile" class="file-input" type="file" accept="application/json,.json" aria-label="Choose backup file" />
-        <div class="setting-row"><div class="setting-copy"><strong>Transaction export</strong><small>Download a spreadsheet-friendly CSV of your history.</small></div><button id="exportBtn" class="btn" type="button">Export CSV</button></div>
-      </section>
-      <section class="settings-group">
-        <h3>App</h3>
-        <div class="setting-row"><div class="setting-copy"><strong>Check for updates</strong><small>Check whether a newer app version is available.</small><p id="updateStatus" class="update-status" role="status" aria-live="polite"></p></div><button id="checkUpdatesBtn" class="btn" type="button">Check</button></div>
-        <div class="setting-row"><div class="setting-copy"><strong>Install app</strong><small>Add Kwacha Cuban to your device when supported.</small></div><button id="installBtn" class="btn btn-primary" type="button" hidden>Install</button><span id="installUnavailable" class="setting-copy"><small>Install option appears when available.</small></span></div>
-        <div class="setting-row"><div class="setting-copy"><strong>Kwacha Cuban</strong><small>Version <span id="appVersion">1.0.0</span> · Offline-first wallet tracker</small></div></div>
-      </section>
-      <section class="settings-group">
-        <h3>About &amp; policies</h3>
-        <nav class="settings-links" aria-label="About and policy links">
-          <a id="projectWebsite" href="https://cypress212.github.io/KwachaCuban/" target="_blank" rel="noopener noreferrer">Project website ↗</a>
-          <a href="./privacy.html">Privacy policy</a>
-          <a href="./terms.html">Terms of use</a>
-        </nav>
-      </section>
+      </details>
+      <details class="settings-group">
+        <summary><h3>App</h3></summary>
+        <div class="settings-panel">
+          <div class="setting-row"><div class="setting-copy"><strong>Updates <span class="version">· <span id="appVersion">1.1.0</span></span></strong><p id="updateStatus" class="update-status" role="status" aria-live="polite"></p></div><button id="checkUpdatesBtn" class="btn" type="button">Check</button></div>
+          <div class="setting-row"><div class="setting-copy"><strong>Install app</strong><small id="installUnavailable">Available on supported devices</small></div><button id="installBtn" class="btn btn-primary" type="button" hidden>Install</button></div>
+        </div>
+      </details>
+      <details class="settings-group">
+        <summary><h3>About &amp; policies</h3></summary>
+        <div class="settings-panel">
+          <nav class="settings-links" aria-label="About and policy links">
+            <a id="projectWebsite" href="https://cypress212.github.io/KwachaCuban/" target="_blank" rel="noopener noreferrer">Project website ↗</a>
+            <a href="./privacy.html">Privacy policy</a>
+            <a href="./terms.html">Terms of use</a>
+          </nav>
+        </div>
+      </details>
     </div>
   </dialog>
   <dialog id="balanceDialog" class="dialog" aria-labelledby="balanceDialogTitle">
