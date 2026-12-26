@@ -59,8 +59,11 @@
     }
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(178,139,80,.09),transparent 50%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
-    #waveCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity .25s ease}
-    #waveCanvas.active{opacity:1}
+    @media (hover:hover) and (pointer:fine) {
+      .card { transition: border-color .18s ease, box-shadow .2s ease, transform .2s cubic-bezier(.22,1,.36,1); }
+      .card:hover { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); box-shadow: 0 16px 38px rgba(38,46,56,.11); transform: translateY(-2px); }
+      .tx:hover { background: color-mix(in srgb, var(--surface-alt) 65%, transparent); border-radius: 10px; padding-left: 10px; padding-right: 10px; margin-left: -10px; margin-right: -10px; }
+    }
     .app{position:relative;z-index:1;max-width:1160px;margin:auto;padding:34px 28px}
     .update-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding:12px 16px;border:1px solid var(--gold);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600}
     button,input,select{font:inherit} button{cursor:pointer}
@@ -130,7 +133,6 @@
   </style>
 </head>
 <body>
-  <canvas id="waveCanvas" aria-hidden="true"></canvas>
   <main class="app">
     <div id="updateBanner" class="update-banner" role="region" aria-label="App update available" hidden>
       <span>A new version of Kwacha Cuban is ready.</span>
@@ -147,7 +149,7 @@
     </header>
     <div class="grid">
       <section class="card summary" aria-label="Financial summary">
-        <div class="summary-main"><small>Total balance</small><strong id="totalBalance">MK 0</strong><span class="trend" id="balanceTrend">Across 3 wallets</span></div>
+        <div class="summary-main"><canvas id="balanceWaterCanvas" class="card-water" aria-hidden="true"></canvas><small>Total balance</small><strong id="totalBalance">MK 0</strong><span class="trend" id="balanceTrend">Across 3 wallets</span></div>
         <div class="metric"><small id="incomePeriodLabel">This month in</small><strong id="monthIncome">MK 0</strong></div>
         <div class="metric"><small id="expensePeriodLabel">This month out</small><strong id="monthExpense">MK 0</strong></div>
       </section>
@@ -345,11 +347,41 @@
       updateThemeColor();
     }
 
-    // Opt-in Ambient Waves (drift default/fallback, tilt opt-in, off)
+    // Card-scoped water level effect (only inside Total balance card, reflects balance ratio)
     let waveMode=WAVE_MODES.includes(safeGet(STORAGE_KEYS.waves,'drift'))?safeGet(STORAGE_KEYS.waves,'drift'):'drift';
     let tiltX=0,tiltY=0,targetTiltX=0,targetTiltY=0,waveRaf=0,orientationHandler=null;
-    const waveCanvas=document.getElementById('waveCanvas');
-    const waveCtx=waveCanvas.getContext('2d');
+    let lastWaveTime=0,wavePhaseTime=0,scrollCooldownTimer=0;
+    let currentWaterLevel=0.14,targetWaterLevel=0.14;
+    const WATER_CAP_MK=500000;
+    const balanceWaterCanvas=document.getElementById('balanceWaterCanvas');
+    const balanceWaterCtx=balanceWaterCanvas.getContext('2d');
+    const anyDialogOpen=()=>Boolean(document.querySelector('dialog[open]'));
+    const isScrolling=()=>Boolean(scrollCooldownTimer);
+
+    function computeBalanceWaterLevel(){
+      const total=WALLETS.reduce((sum,name)=>sum+Number(walletBalances[name]||0),0);
+      if(total<=0)return 0.08;
+      const normalized=Math.min(1,Math.sqrt(total/WATER_CAP_MK));
+      return Math.max(0.14,Math.min(0.88,0.14+normalized*0.74));
+    }
+
+    function syncBalanceWaterLevel(){
+      targetWaterLevel=computeBalanceWaterLevel();
+      if(reducedMotion())currentWaterLevel=targetWaterLevel;
+    }
+
+    window.addEventListener('scroll',()=>{
+      if(waveMode==='off'||reducedMotion())return;
+      if(waveRaf){cancelAnimationFrame(waveRaf);waveRaf=0}
+      clearTimeout(scrollCooldownTimer);
+      scrollCooldownTimer=setTimeout(()=>{
+        scrollCooldownTimer=0;
+        if(!document.hidden&&!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){
+          lastWaveTime=0;
+          waveRaf=requestAnimationFrame(drawBalanceWater);
+        }
+      },120);
+    },{passive:true});
 
     function stopOrientationListener(){
       if(orientationHandler){
@@ -379,87 +411,94 @@
       window.addEventListener('deviceorientation',orientationHandler,{passive:true});
       return {ok:true,reason:'Device tilt active (falls back automatically).'};
     }
-    let lastWaveTime=0,wavePhaseTime=0;
-    const anyDialogOpen=()=>Boolean(document.querySelector('dialog[open]'));
-    let scrollCooldownTimer=0;
-    const isScrolling=()=>Boolean(scrollCooldownTimer);
-    window.addEventListener('scroll',()=>{
-      if(waveMode==='off'||reducedMotion())return;
-      if(waveRaf){cancelAnimationFrame(waveRaf);waveRaf=0}
-      clearTimeout(scrollCooldownTimer);
-      scrollCooldownTimer=setTimeout(()=>{
-        scrollCooldownTimer=0;
-        if(!document.hidden&&!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){
-          lastWaveTime=0;
-          waveRaf=requestAnimationFrame(drawWaves);
-        }
-      },120);
-    },{passive:true});
-    function resizeWaveCanvas(){
-      const dpr=Math.min(window.devicePixelRatio||1,1.25);
-      waveCanvas.width=Math.floor(window.innerWidth*dpr);
-      waveCanvas.height=Math.floor(window.innerHeight*dpr);
-      waveCtx.setTransform(dpr,0,0,dpr,0,0);
+
+    function resizeBalanceWaterCanvas(){
+      const host=balanceWaterCanvas.parentElement;
+      if(!host)return;
+      const rect=host.getBoundingClientRect();
+      const dpr=Math.min(window.devicePixelRatio||1,1.5);
+      balanceWaterCanvas.width=Math.max(1,Math.floor(rect.width*dpr));
+      balanceWaterCanvas.height=Math.max(1,Math.floor(rect.height*dpr));
+      balanceWaterCtx.setTransform(dpr,0,0,dpr,0,0);
     }
-    function drawWaves(now){
+
+    function drawBalanceWater(now){
       if(waveMode==='off'||reducedMotion()||document.hidden||anyDialogOpen()||isScrolling()){waveRaf=0;lastWaveTime=0;return}
+      const host=balanceWaterCanvas.parentElement;
+      if(!host){waveRaf=0;return}
       if(!lastWaveTime)lastWaveTime=now;
       const dt=Math.min((now-lastWaveTime)/1000,0.05);
       lastWaveTime=now;
-      wavePhaseTime+=dt*0.55;
-      const w=window.innerWidth,h=window.innerHeight,t=wavePhaseTime;
-      const lerpFactor=1-Math.exp(-dt*12);
+      wavePhaseTime+=dt*0.9;
+
+      const w=host.clientWidth||balanceWaterCanvas.clientWidth||1;
+      const h=host.clientHeight||balanceWaterCanvas.clientHeight||1;
+      const lerpFactor=1-Math.exp(-dt*10);
       tiltX+=(targetTiltX-tiltX)*lerpFactor;
       tiltY+=(targetTiltY-tiltY)*lerpFactor;
-      const styles=getComputedStyle(document.documentElement);
-      const cA=styles.getPropertyValue('--wave-a').trim()||'rgba(57,120,199,.07)';
-      const cB=styles.getPropertyValue('--wave-b').trim()||'rgba(53,64,77,.05)';
-      waveCtx.clearRect(0,0,w,h);
-      const shiftX=waveMode==='tilt'?tiltX*36:0;
-      const shiftY=waveMode==='tilt'?tiltY*20:0;
-      const step=w<600?32:24;
+      currentWaterLevel+=(targetWaterLevel-currentWaterLevel)*Math.min(1,dt*4.5);
 
-      const renderBand=(color,amp,freq,speed,baseY,phase)=>{
-        waveCtx.beginPath();
-        waveCtx.moveTo(0,h);
+      const total=WALLETS.reduce((sum,name)=>sum+Number(walletBalances[name]||0),0);
+      const isNegative=total<0;
+      const baseSurfaceY=h*(1-currentWaterLevel)+(waveMode==='tilt'?tiltY*12:0);
+      const slopeShift=waveMode==='tilt'?tiltX*14:0;
+      const amp=total<=0?3.5:7.5;
+
+      balanceWaterCtx.clearRect(0,0,w,h);
+
+      const backColor=isNegative?'rgba(227,155,145,.20)':'rgba(147,197,253,.20)';
+      const frontColor=isNegative?'rgba(227,155,145,.34)':'rgba(115,169,232,.34)';
+
+      const drawLayer=(color,ampScale,freq,speed,yOffset,phase,tiltSign)=>{
+        balanceWaterCtx.beginPath();
+        balanceWaterCtx.moveTo(0,h);
+        const step=12;
         for(let x=0;x<=w;x+=step){
-          const y=baseY+shiftY+Math.sin(x*freq+t*speed+phase)*amp+Math.cos(x*freq*0.5-t*speed*0.7)*amp*0.45;
-          waveCtx.lineTo(x,y);
+          const normX=(x/Math.max(w,1))-0.5;
+          const y=baseSurfaceY+yOffset+(normX*slopeShift*tiltSign)+Math.sin(x*freq+wavePhaseTime*speed+phase)*ampScale;
+          balanceWaterCtx.lineTo(x,y);
         }
-        waveCtx.lineTo(w,h);
-        waveCtx.closePath();
-        waveCtx.fillStyle=color;
-        waveCtx.fill();
+        balanceWaterCtx.lineTo(w,h);
+        balanceWaterCtx.closePath();
+        balanceWaterCtx.fillStyle=color;
+        balanceWaterCtx.fill();
       };
-      renderBand(cA,26,0.0055,1.1,h*0.78+shiftX*0.2,0);
-      renderBand(cB,18,0.0085,-0.85,h*0.86-shiftX*0.15,1.8);
-      waveRaf=requestAnimationFrame(drawWaves);
+
+      drawLayer(backColor,amp*0.75,0.024,-1.15,-4,1.3,-0.6);
+      drawLayer(frontColor,amp,0.032,1.45,0,0,1);
+
+      waveRaf=requestAnimationFrame(drawBalanceWater);
     }
+
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden&&waveMode!=='off'&&!reducedMotion()&&!anyDialogOpen()&&!waveRaf){
         lastWaveTime=0;
-        waveRaf=requestAnimationFrame(drawWaves);
+        waveRaf=requestAnimationFrame(drawBalanceWater);
       }
     });
+
     async function applyWaveMode(mode,requestSensor=false){
       waveMode=WAVE_MODES.includes(mode)?mode:'drift';
       document.getElementById('waveSelect').value=waveMode;
       safeSet(STORAGE_KEYS.waves,waveMode);
       const status=document.getElementById('waveStatus');
       cancelAnimationFrame(waveRaf);waveRaf=0;
+      syncBalanceWaterLevel();
       if(waveMode==='off'){
         stopOrientationListener();
-        waveCanvas.classList.remove('active');
+        balanceWaterCanvas.classList.add('off');
         status.textContent='Off';
         return;
       }
       if(reducedMotion()){
-        waveCanvas.classList.remove('active');
-        status.textContent='Paused (reduced motion enabled)';
+        balanceWaterCanvas.classList.remove('off');
+        resizeBalanceWaterCanvas();
+        drawBalanceWater(performance.now());
+        status.textContent='Static level (reduced motion enabled)';
         return;
       }
-      resizeWaveCanvas();
-      waveCanvas.classList.add('active');
+      resizeBalanceWaterCanvas();
+      balanceWaterCanvas.classList.remove('off');
       if(waveMode==='tilt'&&requestSensor){
         const r=await enableTiltSensor();
         if(!r.ok){
@@ -480,7 +519,7 @@
         targetTiltX=0;targetTiltY=0;
         status.textContent='Gentle drift (non-sensor fallback)';
       }
-      waveRaf=requestAnimationFrame(drawWaves);
+      waveRaf=requestAnimationFrame(drawBalanceWater);
     }
 
     function adjustWallet(wallet,delta){
@@ -506,6 +545,7 @@
       }).join('');
       document.getElementById('totalBalance').textContent=formatMK(total);
       document.getElementById('balanceTrend').textContent=`Across ${WALLETS.filter(n=>Number(walletBalances[n]||0)>0).length} active wallets`;
+      syncBalanceWaterLevel();
     }
     function selectedDateRange(){return {from:document.getElementById('dateFrom').value,to:document.getElementById('dateTo').value}}
     function dateKey(timestamp){
@@ -693,7 +733,7 @@
     document.getElementById('waveSelect').addEventListener('change',e=>applyWaveMode(e.target.value,true));
     document.getElementById('projectWebsite').href=SITE_URL;
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(preferredTheme()==='system')applyTheme('system')});
-    window.addEventListener('resize',()=>{if(waveMode!=='off'&&!reducedMotion())resizeWaveCanvas()});
+    window.addEventListener('resize',()=>{resizeBalanceWaterCanvas();if(waveMode!=='off'&&reducedMotion())drawBalanceWater(performance.now());});
     document.getElementById('exportBtn').addEventListener('click',exportCSV);
     document.getElementById('backupBtn').addEventListener('click',downloadBackup);
     document.getElementById('restoreBtn').addEventListener('click',()=>document.getElementById('restoreFile').click());
@@ -724,7 +764,7 @@
     });
     document.getElementById('editForm').addEventListener('submit',saveEditedTransaction);
     document.getElementById('cancelEdit').addEventListener('click',()=>{editingTransaction=null;document.getElementById('editDialog').close()});
-    ['settingsDialog','balanceDialog','editDialog','confirmDialog'].forEach(id=>document.getElementById(id).addEventListener('close',()=>{if(id==='editDialog')editingTransaction=null;if(!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){lastWaveTime=0;waveRaf=requestAnimationFrame(drawWaves)}}));
+    ['settingsDialog','balanceDialog','editDialog','confirmDialog'].forEach(id=>document.getElementById(id).addEventListener('close',()=>{if(id==='editDialog')editingTransaction=null;if(!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){lastWaveTime=0;waveRaf=requestAnimationFrame(drawBalanceWater)}}));
     document.getElementById('toastAction').addEventListener('click',()=>{const fn=toastAction;toastAction=null;if(fn)fn()});
     document.getElementById('reloadUpdateBtn').addEventListener('click',()=>{
       if(!pendingWorker||!('serviceWorker'in navigator)){window.location.reload();return;}
