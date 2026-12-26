@@ -75,7 +75,7 @@
     .edit-btn{border:0;background:transparent;color:var(--primary);width:34px;height:36px;border-radius:7px;font-size:16px}.edit-btn:hover{background:var(--primary-soft)}
     .file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .backup-hint{font-size:11px!important}
-    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:var(--surface);border-radius:10px;padding:11px 15px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .toast{position:fixed;left:50%;bottom:24px;display:flex;align-items:center;gap:14px;transform:translate(-50%,20px);background:var(--text);color:var(--surface);border-radius:10px;padding:11px 15px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast-action{border:0;background:transparent;color:var(--gold);padding:4px 0;font:inherit;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
     .section-heading h2::after{content:"";display:block;width:28px;height:2px;margin-top:8px;background:var(--gold)}
     .card:focus-within{border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
     button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:2px}
@@ -112,7 +112,7 @@
         <form id="txForm">
           <div class="form-row">
             <div class="field"><label for="txDesc">Description</label><input id="txDesc" type="text" maxlength="80" placeholder="e.g. Groceries" required /></div>
-            <div class="field"><label for="txAmt">Amount</label><input id="txAmt" type="number" min="1" step="1" placeholder="0" required /></div>
+            <div class="field"><label for="txAmt">Amount (MK, in 100s)</label><input id="txAmt" type="number" min="0" step="100" placeholder="0" required /></div>
           </div>
           <div class="submit-row">
             <select id="txWallet" aria-label="Wallet"><option value="Cash">Cash</option><option value="Airtel Money">Airtel Money</option><option value="Mpamba">Mpamba</option></select>
@@ -138,7 +138,7 @@
       </section>
     </div>
   </main>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMessage"></span><button id="toastAction" class="toast-action" type="button" hidden></button></div>
   <dialog id="settingsDialog" class="dialog settings-dialog" aria-labelledby="settingsTitle">
     <div class="settings-content">
       <div class="settings-header">
@@ -190,7 +190,7 @@
     <form id="balanceForm" class="balance-form">
       <h2 id="balanceDialogTitle">Set wallet balance</h2>
       <label for="balanceWallet">Wallet<select id="balanceWallet"><option value="Cash">Cash</option><option value="Airtel Money">Airtel Money</option><option value="Mpamba">Mpamba</option></select></label>
-      <label for="balanceAmount">Starting balance (MK)<input id="balanceAmount" type="number" min="0" step="1" required /></label>
+      <label for="balanceAmount">Starting balance (MK, in 100s)<input id="balanceAmount" type="number" min="0" step="100" required /></label>
       <p>Enter the amount currently in this wallet. New transactions will increase or reduce this balance.</p>
       <div class="dialog-actions"><button id="cancelBalance" class="btn" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save balance</button></div>
     </form>
@@ -199,7 +199,7 @@
     <form id="editForm" class="balance-form">
       <h2 id="editDialogTitle">Edit transaction</h2>
       <label for="editDesc">Description<input id="editDesc" type="text" maxlength="80" required /></label>
-      <label for="editAmount">Amount (MK)<input id="editAmount" type="number" min="1" step="1" required /></label>
+      <label for="editAmount">Amount (MK, in 100s)<input id="editAmount" type="number" min="0" step="100" required /></label>
       <label for="editDate">Date<input id="editDate" type="date" required /></label>
       <label for="editWallet">Wallet<select id="editWallet"><option value="Cash">Cash</option><option value="Airtel Money">Airtel Money</option><option value="Mpamba">Mpamba</option></select></label>
       <p>Changing the wallet or amount will update the affected wallet balances.</p>
@@ -217,7 +217,7 @@
     const APP_VERSION='1.1.0';
     const SITE_URL='https://cypress212.github.io/KwachaCuban/';
     const PALETTES=['charcoal','teal','plum'];
-    let transactionType='expense',deferredPrompt=null,toastTimer=null,editingTransaction=null,serviceWorkerRegistration=null;
+    let transactionType='expense',deferredPrompt=null,toastTimer=null,toastAction=null,editingTransaction=null,serviceWorkerRegistration=null;
     const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
     const formatMK=v=>`MK ${Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})}`;
     function preferredTheme(){return safeGet('commander_v4_theme','system')}
@@ -249,9 +249,15 @@
       walletBalances[name]=Number(walletBalances[name]||0)+Number(delta||0);
       safeSet('commander_v4_wallets',JSON.stringify(walletBalances));
     }
-    function showToast(message){
-      const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');
-      clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+    function showToast(message,action=null){
+      const toast=document.getElementById('toast'),actionButton=document.getElementById('toastAction');
+      document.getElementById('toastMessage').textContent=message;
+      toastAction=action;
+      actionButton.hidden=!action;
+      actionButton.textContent=action?'Undo':'';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>{toast.classList.remove('show');toastAction=null},action?5000:2200);
     }
     function renderWallets(){
       const grid=document.getElementById('walletGrid'),names=['Cash','Airtel Money','Mpamba'];let total=0;
@@ -288,9 +294,22 @@
       document.getElementById('expensePeriodLabel').textContent=custom?'Expenses in range':'This month out';
     }
     function deleteTransaction(id,type){
-      if(type==='income'){const tx=income.find(t=>t.id===id);income=income.filter(t=>t.id!==id);if(tx)adjustWallet(tx.wallet||'Cash',-Number(tx.amt||0));safeSet('commander_v4_income',JSON.stringify(income))}
-      else{const tx=expenses.find(t=>t.id===id);expenses=expenses.filter(t=>t.id!==id);if(tx)adjustWallet(tx.wallet||'Cash',Number(tx.amt||0));safeSet('commander_v4_ledger',JSON.stringify(expenses))}
-      render();showToast('Transaction removed');
+      const records=type==='income'?income:expenses;
+      const index=records.findIndex(tx=>Number(tx.id)===Number(id));
+      if(index<0)return;
+      const [tx]=records.splice(index,1),wallet=tx.wallet||'Cash',amount=Number(tx.amt||0);
+      adjustWallet(wallet,type==='income'?-amount:amount);
+      safeSet(type==='income'?'commander_v4_income':'commander_v4_ledger',JSON.stringify(records));
+      render();
+      showToast('Transaction removed',()=>{
+        const current=type==='income'?income:expenses;
+        if(current.some(item=>Number(item.id)===Number(tx.id))){showToast('Transaction is already present');return}
+        current.splice(Math.min(index,current.length),0,tx);
+        adjustWallet(wallet,type==='income'?amount:-amount);
+        safeSet(type==='income'?'commander_v4_income':'commander_v4_ledger',JSON.stringify(current));
+        render();
+        showToast('Transaction restored');
+      });
     }
     function renderActivity(){
       const type=document.getElementById('typeFilter').value,wallet=document.getElementById('walletFilter').value;
@@ -317,6 +336,7 @@
       editingTransaction={id:Number(tx.id),type};
       document.getElementById('editDesc').value=tx.desc||'';
       document.getElementById('editAmount').value=Number(tx.amt||0);
+      document.getElementById('editAmount').step=Number(tx.amt||0)%100===0?'100':'1';
       document.getElementById('editDate').value=dateKey(Number(tx.timestamp)||Date.now());
       document.getElementById('editWallet').value=Object.prototype.hasOwnProperty.call(walletBalances,tx.wallet)?tx.wallet:'Cash';
       document.getElementById('editDialog').showModal();
@@ -334,6 +354,7 @@
       const wallet=document.getElementById('editWallet').value;
       const date=document.getElementById('editDate').value;
       if(!desc||!Number.isFinite(amount)||amount<=0||!date){showToast('Enter a description, valid amount, and date');return}
+      if(amount%100!==0&&amount!==Number(oldTx.amt)){showToast('Enter an amount in multiples of MK 100');return}
       const [year,month,day]=date.split('-').map(Number);
       const oldDate=new Date(Number(oldTx.timestamp)||Date.now());
       const timestamp=new Date(year,month-1,day,oldDate.getHours(),oldDate.getMinutes(),oldDate.getSeconds(),oldDate.getMilliseconds()).getTime();
@@ -518,7 +539,7 @@
     document.getElementById('balanceForm').addEventListener('submit',event=>{
       event.preventDefault();
       const wallet=document.getElementById('balanceWallet').value,amount=Number(document.getElementById('balanceAmount').value);
-      if(!Number.isFinite(amount)||amount<0){showToast('Enter a valid balance');return}
+      if(!Number.isFinite(amount)||amount<0||amount%100!==0){showToast('Enter a balance in multiples of MK 100');return}
       walletBalances[wallet]=amount;
       safeSet('commander_v4_wallets',JSON.stringify(walletBalances));
       document.getElementById('balanceDialog').close();
@@ -531,9 +552,15 @@
       document.getElementById('editDialog').close();
     });
     document.getElementById('editDialog').addEventListener('close',()=>{editingTransaction=null});
+    document.getElementById('toastAction').addEventListener('click',()=>{
+      const action=toastAction;
+      toastAction=null;
+      if(action)action();
+    });
     document.getElementById('txForm').addEventListener('submit',event=>{
       event.preventDefault();const desc=document.getElementById('txDesc').value.trim(),amount=Number(document.getElementById('txAmt').value),wallet=document.getElementById('txWallet').value;
       if(!desc||!Number.isFinite(amount)||amount<=0){showToast('Enter a description and valid amount');return}
+      if(amount%100!==0){showToast('Enter an amount in multiples of MK 100');return}
       if(transactionType==='expense'&&amount>Number(walletBalances[wallet]||0)){
         const balance=Number(walletBalances[wallet]||0);
         if(!window.confirm(`This expense exceeds the ${wallet} balance by ${formatMK(amount-balance)} and will leave it at ${formatMK(balance-amount)}. Add it anyway?`))return;
