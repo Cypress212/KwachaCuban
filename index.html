@@ -77,7 +77,7 @@
     .wallets{align-self:start}.wallets:not([open])>#walletGrid{display:none}.wallets-heading{margin:0;min-height:34px;cursor:pointer;list-style:none;user-select:none}.wallets-heading::-webkit-details-marker{display:none}.wallets-heading::after{content:"+";color:var(--muted);font-size:19px;font-weight:400;line-height:1}.wallets[open]>.wallets-heading{margin-bottom:16px}.wallets[open]>.wallets-heading::after{content:"−";color:var(--primary)}
     .filters{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.filters select{width:auto;min-height:36px;min-width:116px;font-size:12px}.date-range{display:flex;align-items:flex-end;gap:8px}.date-range label,.balance-form label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.date-range input{width:138px;min-height:36px;padding:0 8px;font-size:12px}.date-range .btn{min-height:36px;padding:0 10px;font-size:11px}
     .activity-list{display:flex;flex-direction:column}.tx{display:grid;grid-template-columns:42px minmax(0,1fr) auto 34px 36px;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid var(--line)}.tx:last-child{border-bottom:0}.tx-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:9px;background:var(--danger-soft);color:var(--danger);font-weight:700}.tx.income .tx-icon{background:var(--primary-soft);color:var(--primary)}.tx-main strong{display:block;font-size:13px;font-weight:700}.tx-main span{display:block;margin-top:4px;color:var(--muted);font-size:12px}.tx-amount{font-size:13px;font-weight:700}.tx-amount.expense{color:var(--danger)}.tx-amount.income{color:var(--primary)}.delete-btn,.edit-btn{border:0;background:transparent;width:36px;height:36px;border-radius:7px}.delete-btn{color:var(--muted)}.delete-btn:hover{background:var(--danger-soft);color:var(--danger)}.edit-btn{color:var(--primary);width:34px;font-size:16px}.edit-btn:hover{background:var(--primary-soft)}.empty{padding:34px;text-align:center;color:var(--muted);font-size:13px}
-    .dialog{width:min(420px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.25)}.dialog::backdrop{background:rgba(16,23,27,.56)}@media(hover:hover) and (pointer:fine){.dialog::backdrop{backdrop-filter:blur(3px)}}.dialog[open]{animation:dialogIn .16s cubic-bezier(.2,.8,.2,1) both}@keyframes dialogIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}.wallets[open]>#walletGrid,.settings-group[open]>.settings-panel{animation:panelFade .16s ease-out both}@keyframes panelFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}.card,.wallet,.tx{contain:layout style}.balance-form{display:grid;gap:14px;padding:24px}.balance-form h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600}.balance-form p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.balance-form input,.balance-form select{min-height:44px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+    .dialog{width:min(420px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.25)}.dialog::backdrop{background:rgba(16,23,27,.48);backdrop-filter:blur(3px)}.balance-form{display:grid;gap:14px;padding:24px}.balance-form h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600}.balance-form p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.balance-form input,.balance-form select{min-height:44px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
     .settings-dialog{width:min(500px,calc(100% - 24px));max-height:min(84vh,720px);max-height:min(84dvh,720px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.settings-content{padding:20px 22px 22px}.settings-header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-20px -22px 8px;padding:18px 22px 14px;background:var(--surface);border-bottom:1px solid var(--line)}.settings-header h2{margin:0;font:600 23px Georgia,"Times New Roman",serif}.settings-header p{margin:4px 0 0;color:var(--muted);font-size:11px}.settings-close{flex:none}
     .settings-group{margin:0;border-bottom:1px solid var(--line)}.settings-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none;user-select:none}.settings-group>summary::-webkit-details-marker{display:none}.settings-group>summary::after{content:"+";color:var(--muted);font-size:19px;font-weight:400;line-height:1}.settings-group[open]>summary::after{content:"−";color:var(--primary)}.settings-group>summary h3{margin:0;font-size:13px;font-weight:750;letter-spacing:.01em}.settings-group[open]>summary{color:var(--primary)}.settings-panel{padding:0 0 10px}
     .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.setting-copy strong{display:block;font-size:12px}.setting-copy small{display:block;margin-top:2px;color:var(--muted);font-size:10px;line-height:1.3}.setting-row select{width:196px;min-height:36px}.setting-row .btn{flex:none;min-height:35px;padding:0 11px;font-size:11px}.settings-links{display:flex;flex-wrap:wrap;gap:8px}.settings-links a{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:var(--primary);font-size:11px;font-weight:700;text-decoration:none}.settings-links a:hover{border-color:var(--primary);background:var(--primary-soft)}.update-status{min-height:0;margin:4px 0 0;color:var(--muted);font-size:10px}
@@ -87,6 +87,18 @@
     .section-heading h2::after{content:"";display:block;width:28px;height:2px;margin-top:8px;background:var(--gold)}
     button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:2px}
     [hidden]{display:none!important}
+    /* Android high-refresh (60-120Hz+) smooth transitions */
+    .dialog{opacity:0;transform:translateY(8px) scale(.985);transition:opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1),overlay .16s allow-discrete,display .16s allow-discrete}
+    .dialog[open]{opacity:1;transform:translateY(0) scale(1)}
+    @starting-style{.dialog[open]{opacity:0;transform:translateY(8px) scale(.985)}}
+    .dialog::backdrop{background:rgba(16,23,27,.56);opacity:0;transition:opacity .16s ease-out,overlay .16s allow-discrete,display .16s allow-discrete}
+    .dialog[open]::backdrop{opacity:1}
+    @starting-style{.dialog[open]::backdrop{opacity:0}}
+    @media (hover:hover) and (pointer:fine){.dialog::backdrop{backdrop-filter:blur(3px)}}
+    .wallets>.wallet-grid,.settings-group>.settings-panel{opacity:0;transform:translateY(-4px);transition:opacity .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1)}
+    .wallets[open]>.wallet-grid,.settings-group[open]>.settings-panel{opacity:1;transform:translateY(0)}
+    .icon-btn,.btn,.segmented button,.tx{will-change:transform}
+    .icon-btn:active,.btn:active{transform:scale(.97)}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}#waveCanvas{display:none!important}}
     @media(max-width:800px){.app{padding:16px}.topbar{margin-bottom:18px}.brand p{display:none}.summary,.quick{grid-column:span 12}.summary{grid-template-columns:1.3fr 1fr 1fr}.summary-main{padding:18px}.summary-main strong{font-size:32px}.wallet-grid{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:560px){.brand img{width:42px;height:42px}.brand h1{font-size:17px}.summary{grid-template-columns:1fr 1fr}.summary-main{grid-column:span 2}.metric{border-left:0;border-top:1px solid var(--line)}.metric:last-child{border-left:1px solid var(--line)}.wallet-grid{grid-template-columns:1fr}.wallet{min-height:104px}.form-row,.submit-row{grid-template-columns:1fr}.activity-heading{align-items:flex-start;flex-direction:column}.filters{width:100%;align-items:stretch}.filters select{width:100%}.date-range{display:grid;grid-template-columns:1fr 1fr}.date-range input{width:100%}.date-range .btn{grid-column:1/-1}.tx{grid-template-columns:36px minmax(0,1fr) auto 30px 30px;gap:5px}.tx-main span{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.settings-content{padding:18px}.settings-header{margin:-18px -18px 6px;padding:15px 18px 12px}.setting-row{gap:8px}.setting-row select{width:168px;flex:none}}
@@ -131,7 +143,7 @@
           </div>
         </form>
       </section>
-      <details class="card wallets" open><summary class="section-heading wallets-heading"><h2>My wallets</h2></summary><div id="walletGrid" class="wallet-grid"></div></details>
+      <details class="card wallets"><summary class="section-heading wallets-heading"><h2>My wallets</h2></summary><div id="walletGrid" class="wallet-grid"></div></details>
       <section class="card activity">
         <div class="section-heading activity-heading">
           <h2>Recent activity</h2>
@@ -342,6 +354,8 @@
       window.addEventListener('deviceorientation',orientationHandler,{passive:true});
       return {ok:true,reason:'Device tilt active (falls back automatically).'};
     }
+    let lastWaveTime=0,wavePhaseTime=0;
+    const anyDialogOpen=()=>Boolean(document.querySelector('dialog[open]'));
     function resizeWaveCanvas(){
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
       waveCanvas.width=Math.floor(window.innerWidth*dpr);
@@ -349,21 +363,27 @@
       waveCtx.setTransform(dpr,0,0,dpr,0,0);
     }
     function drawWaves(now){
-      if(waveMode==='off'||reducedMotion()||document.hidden||document.querySelector('dialog[open]')){waveRaf=0;return}
-      const w=window.innerWidth,h=window.innerHeight,t=now*0.00055;
-      tiltX+=(targetTiltX-tiltX)*0.08;
-      tiltY+=(targetTiltY-tiltY)*0.08;
+      if(waveMode==='off'||reducedMotion()||document.hidden||anyDialogOpen()){waveRaf=0;lastWaveTime=0;return}
+      if(!lastWaveTime)lastWaveTime=now;
+      const dt=Math.min((now-lastWaveTime)/1000,0.05);
+      lastWaveTime=now;
+      wavePhaseTime+=dt*0.55;
+      const w=window.innerWidth,h=window.innerHeight,t=wavePhaseTime;
+      const lerpFactor=1-Math.exp(-dt*12);
+      tiltX+=(targetTiltX-tiltX)*lerpFactor;
+      tiltY+=(targetTiltY-tiltY)*lerpFactor;
       const styles=getComputedStyle(document.documentElement);
       const cA=styles.getPropertyValue('--wave-a').trim()||'rgba(57,120,199,.07)';
       const cB=styles.getPropertyValue('--wave-b').trim()||'rgba(53,64,77,.05)';
       waveCtx.clearRect(0,0,w,h);
       const shiftX=waveMode==='tilt'?tiltX*36:0;
       const shiftY=waveMode==='tilt'?tiltY*20:0;
+      const step=w<600?32:24;
 
       const renderBand=(color,amp,freq,speed,baseY,phase)=>{
         waveCtx.beginPath();
         waveCtx.moveTo(0,h);
-        const step=w<=600?36:24;for(let x=0;x<=w;x+=step){
+        for(let x=0;x<=w;x+=step){
           const y=baseY+shiftY+Math.sin(x*freq+t*speed+phase)*amp+Math.cos(x*freq*0.5-t*speed*0.7)*amp*0.45;
           waveCtx.lineTo(x,y);
         }
@@ -376,6 +396,12 @@
       renderBand(cB,18,0.0085,-0.85,h*0.86-shiftX*0.15,1.8);
       waveRaf=requestAnimationFrame(drawWaves);
     }
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden&&waveMode!=='off'&&!reducedMotion()&&!anyDialogOpen()&&!waveRaf){
+        lastWaveTime=0;
+        waveRaf=requestAnimationFrame(drawWaves);
+      }
+    });
     async function applyWaveMode(mode,requestSensor=false){
       waveMode=WAVE_MODES.includes(mode)?mode:'drift';
       document.getElementById('waveSelect').value=waveMode;
@@ -628,13 +654,13 @@
     document.getElementById('waveSelect').addEventListener('change',e=>applyWaveMode(e.target.value,true));
     document.getElementById('projectWebsite').href=SITE_URL;
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(preferredTheme()==='system')applyTheme('system')});
-    window.addEventListener('resize',()=>{if(waveMode!=='off'&&!reducedMotion())resizeWaveCanvas()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&waveMode!=='off'&&!reducedMotion()&&!document.querySelector('dialog[open]')&&!waveRaf){resizeWaveCanvas();waveRaf=requestAnimationFrame(drawWaves)}});document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(!document.hidden&&waveMode!=='off'&&!reducedMotion()&&!document.querySelector('dialog[open]')&&!waveRaf){waveRaf=requestAnimationFrame(drawWaves)}}));
+    window.addEventListener('resize',()=>{if(waveMode!=='off'&&!reducedMotion())resizeWaveCanvas()});
     document.getElementById('exportBtn').addEventListener('click',exportCSV);
     document.getElementById('backupBtn').addEventListener('click',downloadBackup);
     document.getElementById('restoreBtn').addEventListener('click',()=>document.getElementById('restoreFile').click());
     document.getElementById('restoreFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{await restoreBackup(file)}finally{e.target.value=''}});
-    ['typeFilter','walletFilter','dateFrom','dateTo'].forEach(id=>document.getElementById(id).addEventListener('change',render));
-    document.getElementById('clearDates').addEventListener('click',()=>{document.getElementById('dateFrom').value='';document.getElementById('dateTo').value='';render()});
+    ['typeFilter','walletFilter','dateFrom','dateTo'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{renderSummary();renderActivity()}));
+    document.getElementById('clearDates').addEventListener('click',()=>{document.getElementById('dateFrom').value='';document.getElementById('dateTo').value='';renderSummary();renderActivity()});
     document.getElementById('txList').addEventListener('click',e=>{
       const btn=e.target.closest('button[data-action]');
       const row=e.target.closest('.tx[data-id]');
@@ -647,7 +673,7 @@
       if(!btn)return;
       document.getElementById('balanceWallet').value=btn.dataset.editWallet;
       document.getElementById('balanceAmount').value=Number(walletBalances[btn.dataset.editWallet]||0);
-      cancelAnimationFrame(waveRaf);waveRaf=0;document.getElementById('balanceDialog').showModal();
+      document.getElementById('balanceDialog').showModal();
     });
     document.getElementById('cancelBalance').addEventListener('click',()=>document.getElementById('balanceDialog').close());
     document.getElementById('balanceWallet').addEventListener('change',e=>{document.getElementById('balanceAmount').value=Number(walletBalances[e.target.value]||0)});
@@ -659,7 +685,7 @@
     });
     document.getElementById('editForm').addEventListener('submit',saveEditedTransaction);
     document.getElementById('cancelEdit').addEventListener('click',()=>{editingTransaction=null;document.getElementById('editDialog').close()});
-    document.getElementById('editDialog').addEventListener('close',()=>{editingTransaction=null});
+    ['settingsDialog','balanceDialog','editDialog','confirmDialog'].forEach(id=>document.getElementById(id).addEventListener('close',()=>{if(id==='editDialog')editingTransaction=null;if(!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){lastWaveTime=0;waveRaf=requestAnimationFrame(drawWaves)}}));
     document.getElementById('toastAction').addEventListener('click',()=>{const fn=toastAction;toastAction=null;if(fn)fn()});
     document.getElementById('reloadUpdateBtn').addEventListener('click',()=>{if(pendingWorker)pendingWorker.postMessage({type:'SKIP_WAITING'});window.location.reload()});
     document.getElementById('txForm').addEventListener('submit',async e=>{
