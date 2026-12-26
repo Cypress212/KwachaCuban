@@ -8,12 +8,12 @@ An offline-first personal wallet and transaction tracker for Malawi kwacha.
 - Record income and expenses in MK 100 increments, set wallet balances, and edit or delete entries. Deleted transactions can be restored with Undo.
 - Confirm expenses that would take a wallet below zero.
 - Filter activity and period totals by date range, wallet, and transaction type.
-- Open **Settings** to switch light, dark, or system theme; choose Charcoal & Cobalt, Teal & Coral, or Plum & Copper colors; check for updates; install the app; download a full JSON backup; restore a backup; or export transaction history to CSV.
+- Open **Settings** to switch light, dark, or system theme; choose Charcoal & Cobalt, Teal & Coral, or Plum & Copper colors; toggle opt-in **Ambient waves** (Off, Gentle drift — Recommended, or Device tilt with automatic fallback); check for updates; install the app; download a full JSON backup; restore a backup; or export transaction history to CSV.
 - Read the [Privacy Policy](./privacy.html) and [Terms of Use](./terms.html).
 
 ## Data and privacy
 
-Balances, transactions, and theme preference are stored in browser local storage on the current device. They are not synced between devices. Download a JSON backup before clearing browser data or moving to another device. The app does not include analytics or advertising scripts.
+Balances, transactions, and appearance preferences are stored in browser local storage on the current device. They are not synced between devices. Download a JSON backup before clearing browser data or moving to another device. The app does not include analytics or advertising scripts.
 
 ## App files
 

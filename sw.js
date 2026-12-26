@@ -10,30 +10,14 @@ const CORE_ASSETS = [
   './icon-512-maskable.png',
   './kwacha-coin.svg'
 ];
-const CDN_ASSETS = [];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await Promise.allSettled(
+      await Promise.all(
         CORE_ASSETS.map(async (url) => {
-          try {
-            const res = await fetch(url, { cache: 'reload' });
-            if (res && res.ok) await cache.put(url, res);
-          } catch (err) {}
-        })
-      );
-      await Promise.allSettled(
-        CDN_ASSETS.map(async (url) => {
-          try {
-            const res = await fetch(new Request(url, { mode: 'cors' }));
-            if (res && (res.ok || res.type === 'opaque')) await cache.put(url, res);
-          } catch (e) {
-            try {
-              const res = await fetch(url, { mode: 'no-cors' });
-              if (res) await cache.put(url, res);
-            } catch (err) {}
-          }
+          const res = await fetch(url, { cache: 'reload' });
+          if (res && res.ok) await cache.put(url, res);
         })
       );
     })
@@ -50,37 +34,21 @@ self.addEventListener('activate', (event) => {
   return self.clients.claim();
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  const isCdn =
-    url.hostname === 'cdn.tailwindcss.com' ||
-    url.hostname === 'cdn.jsdelivr.net' ||
-    url.hostname === 'fonts.googleapis.com' ||
-    url.hostname === 'fonts.gstatic.com';
-
-  if (isCdn) {
-    event.respondWith(
-      caches.match(event.request).then((cached) => {
-        const net = fetch(event.request)
-          .then((res) => {
-            if (res && (res.ok || res.type === 'opaque')) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || net;
-      })
-    );
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        if (res && res.ok && url.origin === self.location.origin) {
+        if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
         }

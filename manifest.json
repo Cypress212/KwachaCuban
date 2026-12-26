@@ -1,11 +1,13 @@
 {
   "name": "Kwacha Cuban",
   "short_name": "Kwacha Cuban",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eff1f3",
   "theme_color": "#eff1f3",
+  "categories": ["finance", "utilities"],
   "icons": [
     {
       "src": "./icon-192.png",

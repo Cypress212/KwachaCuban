@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#253a49"/>
-  <circle cx="256" cy="256" r="184" fill="#d1a95e"/>
-  <circle cx="256" cy="256" r="157" fill="none" stroke="#f4d995" stroke-width="7"/>
-  <circle cx="256" cy="256" r="137" fill="#e4bd70"/>
-  <text x="256" y="292" text-anchor="middle" fill="#294153" font-family="Georgia, 'Times New Roman', serif" font-size="174" font-weight="700">K</text>
-  <text x="256" y="345" text-anchor="middle" fill="#294153" font-family="system-ui, sans-serif" font-size="31" font-weight="800" letter-spacing="8">KWACHA</text>
-  <circle cx="256" cy="62" r="8" fill="#fff1c8"/>
-  <circle cx="256" cy="450" r="8" fill="#fff1c8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kwacha coin">
+  <rect width="512" height="512" rx="112" fill="#233442"/>
+  <circle cx="256" cy="256" r="184" fill="#d9b15f"/>
+  <circle cx="256" cy="256" r="162" fill="none" stroke="#f2dca3" stroke-width="10"/>
+  <circle cx="256" cy="54" r="12" fill="#f7e8be"/>
+  <circle cx="256" cy="458" r="12" fill="#f7e8be"/>
+  <text x="256" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="180" font-weight="700" fill="#233442">K</text>
 </svg>
