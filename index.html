@@ -43,6 +43,9 @@
     .wallet-negative strong,.balance-warning{color:var(--danger)}.balance-warning{font-size:11px;font-weight:700}
     .filters{align-items:flex-end;flex-wrap:wrap}.filters select{min-width:116px}.date-range{display:flex;align-items:flex-end;gap:8px}.date-range label,.balance-form label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.date-range input{width:138px;min-height:36px;padding:0 8px;font-size:12px}.date-range .btn{min-height:36px;padding:0 10px;font-size:11px}
     .dialog{width:min(420px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.25)}.dialog::backdrop{background:rgba(16,23,27,.48);backdrop-filter:blur(3px)}.balance-form{display:grid;gap:14px;padding:24px}.balance-form h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600}.balance-form p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.balance-form input,.balance-form select{min-height:44px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+    .settings-dialog{width:min(560px,calc(100% - 28px));max-height:min(86vh,780px);overflow:auto}.settings-content{padding:24px}.settings-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}.settings-header h2{margin:0;font:600 24px Georgia,"Times New Roman",serif}.settings-header p{margin:5px 0 0;color:var(--muted);font-size:12px}.settings-close{flex:none}
+    .settings-group{margin:18px 0}.settings-group h3{margin:0 0 8px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:10px 0;border-top:1px solid var(--line)}.setting-copy strong{display:block;font-size:13px}.setting-copy small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.35}.setting-row select{width:136px;min-height:38px}.setting-row .btn{flex:none;min-height:37px;padding:0 11px;font-size:12px}.settings-links{display:flex;flex-wrap:wrap;gap:9px}.settings-links a{color:var(--primary);font-size:12px;font-weight:700;text-underline-offset:3px}.update-status{min-height:16px;margin:7px 0 0;color:var(--muted);font-size:11px}
+    #installBtn:not([hidden])+#installUnavailable{display:none}
     .edit-btn{border:0;background:transparent;color:var(--primary);width:34px;height:36px;border-radius:7px;font-size:16px}.edit-btn:hover{background:var(--primary-soft)}
     .file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .backup-hint{font-size:11px!important}
@@ -65,12 +68,7 @@
         <div><h1>Kwacha Cuban</h1><p>Personal wallet tracker</p></div>
       </div>
       <div class="actions">
-        <button id="backupBtn" class="btn" type="button" aria-label="Download data backup" title="Download backup"><span class="action-label">Backup </span><span aria-hidden="true">↓</span></button>
-        <button id="restoreBtn" class="btn" type="button" aria-label="Restore data from backup" title="Restore backup"><span class="action-label">Restore </span><span aria-hidden="true">↑</span></button>
-        <input id="restoreFile" class="file-input" type="file" accept="application/json,.json" aria-label="Choose backup file" />
-        <button id="exportBtn" class="btn" type="button" aria-label="Export transactions as CSV" title="Export CSV"><span class="action-label">CSV </span><span aria-hidden="true">↓</span></button>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch theme">◐</button>
-        <button id="installBtn" class="btn btn-primary" type="button" hidden>Install</button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">⚙</button>
       </div>
     </header>
     <div class="grid">
@@ -96,7 +94,7 @@
           </div>
         </form>
       </section>
-      <section class="card wallets">      <div class="section-heading"><h2>My wallets</h2></div><div id="walletGrid" class="wallet-grid"></div></section>
+      <section class="card wallets"><div class="section-heading"><h2>My wallets</h2></div><div id="walletGrid" class="wallet-grid"></div></section>
       <section class="card activity">
         <div class="section-heading activity-heading">
           <h2>Recent activity</h2>
@@ -115,6 +113,42 @@
     </div>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="settingsDialog" class="dialog settings-dialog" aria-labelledby="settingsTitle">
+    <div class="settings-content">
+      <div class="settings-header">
+        <div><h2 id="settingsTitle">Settings</h2><p>Personalize the app and manage your data.</p></div>
+        <button id="closeSettings" class="icon-btn settings-close" type="button" aria-label="Close settings">×</button>
+      </div>
+      <section class="settings-group">
+        <h3>Appearance</h3>
+        <div class="setting-row">
+          <div class="setting-copy"><strong>Theme</strong><small>Choose how Kwacha Cuban looks.</small></div>
+          <select id="themeSelect" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+      </section>
+      <section class="settings-group">
+        <h3>Your data</h3>
+        <div class="setting-row"><div class="setting-copy"><strong>Full backup</strong><small>Download balances and all transaction history as JSON.</small></div><button id="backupBtn" class="btn" type="button">Download</button></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Restore backup</strong><small>Import a Kwacha Cuban JSON backup. Current data will be replaced.</small></div><button id="restoreBtn" class="btn" type="button">Choose file</button></div>
+        <input id="restoreFile" class="file-input" type="file" accept="application/json,.json" aria-label="Choose backup file" />
+        <div class="setting-row"><div class="setting-copy"><strong>Transaction export</strong><small>Download a spreadsheet-friendly CSV of your history.</small></div><button id="exportBtn" class="btn" type="button">Export CSV</button></div>
+      </section>
+      <section class="settings-group">
+        <h3>App</h3>
+        <div class="setting-row"><div class="setting-copy"><strong>Check for updates</strong><small>Check whether a newer app version is available.</small><p id="updateStatus" class="update-status" role="status" aria-live="polite"></p></div><button id="checkUpdatesBtn" class="btn" type="button">Check</button></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Install app</strong><small>Add Kwacha Cuban to your device when supported.</small></div><button id="installBtn" class="btn btn-primary" type="button" hidden>Install</button><span id="installUnavailable" class="setting-copy"><small>Install option appears when available.</small></span></div>
+        <div class="setting-row"><div class="setting-copy"><strong>Kwacha Cuban</strong><small>Version <span id="appVersion">1.0.0</span> · Offline-first wallet tracker</small></div></div>
+      </section>
+      <section class="settings-group">
+        <h3>About &amp; policies</h3>
+        <nav class="settings-links" aria-label="About and policy links">
+          <a id="projectWebsite" href="https://cypress212.github.io/KwachaCuban/" target="_blank" rel="noopener noreferrer">Project website ↗</a>
+          <a href="./privacy.html">Privacy policy</a>
+          <a href="./terms.html">Terms of use</a>
+        </nav>
+      </section>
+    </div>
+  </dialog>
   <dialog id="balanceDialog" class="dialog" aria-labelledby="balanceDialogTitle">
     <form id="balanceForm" class="balance-form">
       <h2 id="balanceDialogTitle">Set wallet balance</h2>
@@ -143,13 +177,17 @@
     let walletBalances=parseStored('commander_v4_wallets',{"Cash":0,"Airtel Money":0,"Mpamba":0});
     let expenses=parseStored('commander_v4_ledger',[]);
     let income=parseStored('commander_v4_income',[]);
-    let transactionType='expense',deferredPrompt=null,toastTimer=null,editingTransaction=null;
+    const APP_VERSION='1.0.0';
+    const SITE_URL='https://cypress212.github.io/KwachaCuban/';
+    let transactionType='expense',deferredPrompt=null,toastTimer=null,editingTransaction=null,serviceWorkerRegistration=null;
     const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
     const formatMK=v=>`MK ${Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})}`;
-    function applyTheme(theme){
-      document.documentElement.setAttribute('data-theme',theme);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content',theme==='dark'?'#151a21':'#eff1f3');
-      document.getElementById('themeToggle').textContent=theme==='dark'?'☀':'◐';
+    function preferredTheme(){return safeGet('commander_v4_theme','system')}
+    function applyTheme(theme=preferredTheme()){
+      const effective=theme==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;
+      document.documentElement.setAttribute('data-theme',effective);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content',effective==='dark'?'#151a21':'#eff1f3');
+      document.getElementById('themeSelect').value=theme;
       safeSet('commander_v4_theme',theme);
     }
     function adjustWallet(wallet,delta){
@@ -343,6 +381,38 @@
       render();
       showToast('Backup restored');
     }
+    async function checkForUpdates(){
+      const button=document.getElementById('checkUpdatesBtn');
+      const status=document.getElementById('updateStatus');
+      if(!('serviceWorker'in navigator)){status.textContent='App updates are unavailable in this browser.';return}
+      button.disabled=true;
+      status.textContent='Checking for updates…';
+      try{
+        serviceWorkerRegistration=serviceWorkerRegistration||await navigator.serviceWorker.getRegistration('./');
+        if(!serviceWorkerRegistration)serviceWorkerRegistration=await navigator.serviceWorker.register('./sw.js');
+        let updateFound=false;
+        serviceWorkerRegistration.addEventListener('updatefound',()=>{
+          updateFound=true;
+          const worker=serviceWorkerRegistration.installing;
+          if(!worker)return;
+          status.textContent='A new version was found. Installing…';
+          worker.addEventListener('statechange',()=>{
+            if(worker.state==='activated')status.textContent='Update installed. Reload the page to use the latest version.';
+            else if(worker.state==='redundant')status.textContent='Update could not be installed. Try again when online.';
+          });
+        },{once:true});
+        await serviceWorkerRegistration.update();
+        if(serviceWorkerRegistration.installing){
+          updateFound=true;
+          status.textContent='A new version is being installed…';
+        }else if(!updateFound){
+          status.textContent='You’re using the latest available version.';
+        }
+      }catch(error){
+        console.error('Update check failed',error);
+        status.textContent=navigator.onLine?'Could not check for updates. Try again later.':'You are offline. Connect to the internet and try again.';
+      }finally{button.disabled=false}
+    }
     function setTransactionType(type){
       transactionType=type;
       document.getElementById('expenseTab').classList.toggle('active',type==='expense');
@@ -358,7 +428,13 @@
     }
     document.getElementById('expenseTab').addEventListener('click',()=>setTransactionType('expense'));
     document.getElementById('incomeTab').addEventListener('click',()=>setTransactionType('income'));
-    document.getElementById('themeToggle').addEventListener('click',()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+    document.getElementById('settingsBtn').addEventListener('click',()=>document.getElementById('settingsDialog').showModal());
+    document.getElementById('closeSettings').addEventListener('click',()=>document.getElementById('settingsDialog').close());
+    document.getElementById('themeSelect').addEventListener('change',event=>applyTheme(event.target.value));
+    document.getElementById('projectWebsite').href=SITE_URL;
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{
+      if(preferredTheme()==='system')applyTheme('system');
+    });
     document.getElementById('exportBtn').addEventListener('click',exportCSV);
     document.getElementById('backupBtn').addEventListener('click',downloadBackup);
     document.getElementById('restoreBtn').addEventListener('click',()=>document.getElementById('restoreFile').click());
@@ -414,8 +490,18 @@
     });
     window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;document.getElementById('installBtn').hidden=false});
     document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').hidden=true});
-    applyTheme(safeGet('commander_v4_theme','light'));render();
-    if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    document.getElementById('checkUpdatesBtn').addEventListener('click',checkForUpdates);
+    document.getElementById('appVersion').textContent=APP_VERSION;
+    applyTheme(preferredTheme());render();
+    if('serviceWorker'in navigator){
+      const hadController=Boolean(navigator.serviceWorker.controller);
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(hadController)window.location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js')
+        .then(registration=>{serviceWorkerRegistration=registration})
+        .catch(error=>console.error('Service worker registration failed',error));
+    }
   </script>
 </body>
 </html>

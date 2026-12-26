@@ -1,15 +1,28 @@
-# Kwacha Cuban PWA (Replacement Bundle)
+# Kwacha Cuban
 
-This folder replaces the older `sw.js`, `manifest.json`, and `index_patches.js` files.
+An offline-first personal wallet and transaction tracker for Malawi kwacha.
 
-## Files Included
+## Features
 
-- `sw.js` — Service worker (`commander-cache-v51`) replacing the older `sw.js` / `sw_2.js`
-- `manifest.json` — PWA manifest replacing the older `manifest.json` / `manifest_2.json`
-- `index_patches.js` — Updated `ACCENT_PRESETS` and wallet reconciliation functions for `index.html`
-- `README.md` — Replacement notes
+- Track Cash, Airtel Money, and Mpamba wallet balances.
+- Record income and expenses, set balances, and edit or delete entries.
+- Confirm expenses that would take a wallet below zero.
+- Filter activity and period totals by date range, wallet, and transaction type.
+- Open **Settings** to switch light, dark, or system theme; check for updates; install the app; download a full JSON backup; restore a backup; or export transaction history to CSV.
+- Read the [Privacy Policy](./privacy.html) and [Terms of Use](./terms.html).
 
-## Still Required Before GitHub Push
+## Data and privacy
 
-- Place your patched `index.html` (removing `index_2.html`) in the repo root.
-- Place cropped full-bleed `icon-192.png` and `icon-512.png` (without the outer grey frame) in the repo root.
+Balances, transactions, and theme preference are stored in browser local storage on the current device. They are not synced between devices. Download a JSON backup before clearing browser data or moving to another device. The app does not include analytics or advertising scripts.
+
+## App files
+
+- `index.html` — Application UI and client-side functionality.
+- `sw.js` — Offline asset caching and service worker updates.
+- `manifest.json` — Installable PWA metadata.
+- `kwacha-coin.svg`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` — App icons.
+- `privacy.html`, `terms.html` — In-app policy pages.
+
+## Website
+
+The published site is available at <https://cypress212.github.io/KwachaCuban/>.
