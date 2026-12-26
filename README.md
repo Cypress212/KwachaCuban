@@ -20,7 +20,7 @@ Balances, transactions, and appearance preferences are stored in browser local s
 - `index.html` — Application UI and client-side functionality.
 - `sw.js` — Offline asset caching and service worker updates.
 - `manifest.json` — Installable PWA metadata.
-- `kwacha-coin.svg`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` — App icons.
+- `kwacha-coin.svg` — App coin emblem.
 - `privacy.html`, `terms.html` — In-app policy pages.
 
 ## Website

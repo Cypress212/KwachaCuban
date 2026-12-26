@@ -1,14 +1,16 @@
-const CACHE_NAME = 'kwacha-cuban-v71';
+const CACHE_NAME = 'kwacha-cuban-v72';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './privacy.html',
   './terms.html',
+  './kwacha-coin.svg'
+];
+const OPTIONAL_ASSETS = [
   './icon-192.png',
   './icon-512.png',
-  './icon-512-maskable.png',
-  './kwacha-coin.svg'
+  './icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -16,6 +18,12 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME).then(async (cache) => {
       await Promise.all(
         CORE_ASSETS.map(async (url) => {
+          const res = await fetch(url, { cache: 'reload' });
+          if (res && res.ok) await cache.put(url, res);
+        })
+      );
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (url) => {
           const res = await fetch(url, { cache: 'reload' });
           if (res && res.ok) await cache.put(url, res);
         })
