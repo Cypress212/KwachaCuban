@@ -1,600 +1,186 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-palette="charcoal" data-water="medium">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Kwacha Cuban · Live Water PWA Preview</title>
+  <title>Kwacha Cuban</title>
   <meta name="theme-color" content="#eff1f3" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./kwacha-coin.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
   <style>
-    /* =========================================================================
-       Design Tokens & Palettes (Charcoal & Cobalt · Teal & Coral · Plum & Copper)
-       ========================================================================= */
     :root {
-      --bg: #eff1f3;
-      --surface: #ffffff;
-      --surface-alt: #e9edf1;
-      --text: #262e38;
-      --muted: #657180;
-      --line: #dce1e7;
-      --primary: #35404d;
-      --primary-ink: #ffffff;
-      --primary-soft: #e0e8f4;
-      --hero: #35404d;
-      --hero-text: #ffffff;
-      --accent: #3978c7;
-      --water-deep: #244a75;
-      --water-foam: rgba(255, 255, 255, 0.55);
-      --danger: #a74f4a;
-      --danger-soft: #f6e9e5;
-      --income: #1f7a5c;
-      --income-soft: #e3f3ec;
-      --transfer: #9a6700;
-      --transfer-soft: #fef3c7;
-      --shadow: 0 12px 34px rgba(38, 46, 56, 0.08);
-      --radius-card: 16px;
-      --radius-ctrl: 9px;
-      color-scheme: light;
+      --bg:#eff1f3; --surface:#fff; --surface-alt:#e9edf1; --text:#262e38;
+      --muted:#657180; --line:#dce1e7; --primary:#35404d; --primary-soft:#e0e8f4;
+      --hero:#35404d; --hero-text:#fff; --primary-ink:#fff;
+      --gold:#3978c7; --danger:#a74f4a; --danger-soft:#f6e9e5; --shadow:0 12px 34px rgba(38,46,56,.07);
+      --wave-a:rgba(57,120,199,.07); --wave-b:rgba(53,64,77,.05);
     }
     html[data-theme="dark"] {
-      --bg: #12171f;
-      --surface: #1c2430;
-      --surface-alt: #253040;
-      --text: #eff3f8;
-      --muted: #aeb9c9;
-      --line: #364354;
-      --primary: #83b6f2;
-      --primary-ink: #142131;
-      --primary-soft: #24364d;
-      --hero: #1b2a3e;
-      --hero-text: #f3f7fc;
-      --accent: #73a9e8;
-      --water-deep: #3d7bc4;
-      --water-foam: rgba(185, 222, 255, 0.42);
-      --danger: #e39b91;
-      --danger-soft: #422d2b;
-      --income: #57c79d;
-      --income-soft: #17372d;
-      --transfer: #f2c97d;
-      --transfer-soft: #3b3019;
-      --shadow: 0 16px 42px rgba(0, 0, 0, 0.34);
-      color-scheme: dark;
+      --bg:#151a21; --surface:#202731; --surface-alt:#28313d; --text:#eff3f8;
+      --muted:#b0bac8; --line:#3a4655; --primary:#83b6f2; --primary-soft:#26374b;
+      --hero:#202b3b; --hero-text:#f1f5fa; --primary-ink:#172231;
+      --gold:#73a9e8; --danger:#e39b91; --danger-soft:#422d2b; --shadow:0 14px 40px rgba(0,0,0,.24);
+      --wave-a:rgba(131,182,242,.07); --wave-b:rgba(115,169,232,.04);
+      color-scheme:dark;
     }
     html[data-palette="teal"] {
-      --bg: #f3f6f5;
-      --surface: #ffffff;
-      --surface-alt: #e7efed;
-      --text: #1f3335;
-      --muted: #5c6f72;
-      --line: #d4e2e0;
-      --primary: #176b68;
-      --primary-ink: #ffffff;
-      --primary-soft: #dcf0ee;
-      --hero: #176b68;
-      --hero-text: #ffffff;
-      --accent: #d27c69;
-      --water-deep: #145b63;
-      --water-foam: rgba(235, 255, 252, 0.55);
+      --bg:#f6f3ee; --surface:#fffdfa; --surface-alt:#eaf0ed; --text:#243338;
+      --muted:#626f72; --line:#dfe5e2; --primary:#176b68; --primary-soft:#dceeed;
+      --hero:#176b68; --hero-text:#fff; --primary-ink:#fff;
+      --gold:#d27c69; --danger:#a74f4a; --danger-soft:#f6e9e5; --shadow:0 12px 34px rgba(36,51,56,.07);
+      --wave-a:rgba(23,107,104,.07); --wave-b:rgba(210,124,105,.05);
     }
     html[data-theme="dark"][data-palette="teal"] {
-      --bg: #10191b;
-      --surface: #192629;
-      --surface-alt: #223337;
-      --text: #eef6f5;
-      --muted: #a6bbbb;
-      --line: #32494e;
-      --primary: #75c6bf;
-      --primary-ink: #112625;
-      --primary-soft: #213a3c;
-      --hero: #17383b;
-      --hero-text: #effaf9;
-      --accent: #df9582;
-      --water-deep: #2b7b80;
-      --water-foam: rgba(169, 240, 235, 0.36);
+      --bg:#151c1d; --surface:#202b2c; --surface-alt:#293637; --text:#eff5f4;
+      --muted:#b0c1c0; --line:#3c4c4d; --primary:#75c6bf; --primary-soft:#263c3c;
+      --hero:#203839; --hero-text:#f1f8f7; --primary-ink:#142a29;
+      --gold:#d99583; --danger:#e6a19b; --danger-soft:#452f30; --shadow:0 14px 40px rgba(0,0,0,.24);
+      --wave-a:rgba(117,198,191,.07); --wave-b:rgba(217,149,131,.04);
     }
     html[data-palette="plum"] {
-      --bg: #f6f2f6;
-      --surface: #ffffff;
-      --surface-alt: #ede5ef;
-      --text: #342b38;
-      --muted: #6e6575;
-      --line: #dfd4e2;
-      --primary: #684b70;
-      --primary-ink: #ffffff;
-      --primary-soft: #eee4f2;
-      --hero: #684b70;
-      --hero-text: #ffffff;
-      --accent: #bd895d;
-      --water-deep: #563b69;
-      --water-foam: rgba(255, 242, 255, 0.52);
+      --bg:#f5f1f5; --surface:#fffaff; --surface-alt:#eee7ef; --text:#352d39;
+      --muted:#716878; --line:#e4dce6; --primary:#684b70; --primary-soft:#eee5f1;
+      --hero:#684b70; --hero-text:#fff; --primary-ink:#fff;
+      --gold:#bd895d; --danger:#a74f4a; --danger-soft:#f6e9e5; --shadow:0 12px 34px rgba(53,45,57,.07);
+      --wave-a:rgba(104,75,112,.07); --wave-b:rgba(189,137,93,.05);
     }
     html[data-theme="dark"][data-palette="plum"] {
-      --bg: #191520;
-      --surface: #241f2d;
-      --surface-alt: #2f283b;
-      --text: #f4eef7;
-      --muted: #beb2c6;
-      --line: #453b52;
-      --primary: #d3a6df;
-      --primary-ink: #251929;
-      --primary-soft: #3d2f47;
-      --hero: #35273f;
-      --hero-text: #f9f2fc;
-      --accent: #d49f74;
-      --water-deep: #7a5291;
-      --water-foam: rgba(239, 209, 255, 0.34);
+      --bg:#1b1720; --surface:#27222d; --surface-alt:#322b38; --text:#f3edf5;
+      --muted:#c1b4c8; --line:#494052; --primary:#d3a6df; --primary-soft:#42344c;
+      --hero:#382d40; --hero-text:#f7f0fa; --primary-ink:#271c2a;
+      --gold:#cf9c71; --danger:#e6a19b; --danger-soft:#452f30; --shadow:0 14px 40px rgba(0,0,0,.24);
+      --wave-a:rgba(211,166,223,.07); --wave-b:rgba(207,156,113,.04);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(178,139,80,.09),transparent 50%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+    @media (hover:hover) and (pointer:fine) {
+      .card { transition: border-color .18s ease, box-shadow .2s ease, transform .2s cubic-bezier(.22,1,.36,1); }
+      .card:hover { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); box-shadow: 0 16px 38px rgba(38,46,56,.11); transform: translateY(-2px); }
+      .tx:hover { background: color-mix(in srgb, var(--surface-alt) 65%, transparent); border-radius: 10px; padding-left: 10px; padding-right: 10px; margin-left: -10px; margin-right: -10px; }
+    }
+    .app{position:relative;z-index:1;max-width:1160px;margin:auto;padding:34px 28px}
+    .update-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding:12px 16px;border:1px solid var(--gold);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600}
+    button,input,select{font:inherit} button{cursor:pointer}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:14px}.brand img{width:46px;height:46px;border-radius:12px;box-shadow:0 3px 10px rgba(32,42,53,.12)}.brand h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:600;letter-spacing:-.025em}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:.035em}
+    .actions{display:flex;gap:9px}.icon-btn,.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);min-height:41px;border-radius:8px;padding:0 14px;font-size:13px;font-weight:700;transition:background-color .12s,border-color .12s,transform .12s}.icon-btn{width:41px;padding:0}.icon-btn:hover,.btn:hover{border-color:var(--gold);transform:translateY(-1px)}.btn-primary{border-color:var(--primary);background:var(--primary);color:var(--primary-ink)}.btn-primary:hover{background:var(--text);border-color:var(--text);color:var(--surface)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+    .summary{grid-column:span 8;display:grid;grid-template-columns:1.25fr 1fr 1fr;overflow:hidden;min-height:224px}.summary-main{position:relative;display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(140deg,var(--hero),color-mix(in srgb,var(--hero) 78%,var(--gold)));color:var(--hero-text)}.summary-main::after{content:"";position:absolute;left:28px;right:28px;bottom:0;height:3px;background:var(--gold)}.summary-main small,.metric small{display:block;margin-bottom:9px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.78}.summary-main strong{display:block;font-size:clamp(30px,3.2vw,42px);letter-spacing:-.05em;line-height:1.08;overflow-wrap:anywhere}.summary-main .trend{display:block;margin-top:16px;font-size:12px;font-weight:600}.metric{display:flex;flex-direction:column;justify-content:center;padding:22px;border-left:1px solid var(--line)}.metric strong{font-size:clamp(18px,2vw,22px);letter-spacing:-.025em;overflow-wrap:anywhere}.metric small{color:var(--muted);opacity:1}
+    .quick{grid-column:span 4;padding:22px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.section-heading h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:600;letter-spacing:-.01em}
+    .segmented{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-alt);border-radius:8px;padding:3px}.segmented button{border:0;background:transparent;color:var(--muted);min-height:35px;border-radius:6px;font-size:12px;font-weight:700}.segmented button.active{background:var(--surface);color:var(--primary);box-shadow:0 1px 4px rgba(32,42,53,.1)}
+    .form-row{display:grid;grid-template-columns:1fr 136px;gap:8px;margin-top:10px}.field{display:flex;flex-direction:column;gap:6px}.field label{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}.submit-row{display:grid;grid-template-columns:1fr 90px;gap:8px;margin-top:10px}
+    input,select{width:100%;min-height:43px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);outline:none;padding:0 12px;font-size:13px}input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--primary-soft)}
+    .wallets,.activity{grid-column:span 12;padding:24px}.wallet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.wallet{border:1px solid var(--line);border-radius:11px;padding:17px 18px;background:linear-gradient(145deg,var(--surface),var(--surface-alt));min-height:112px;border-top:2px solid var(--gold);display:flex;flex-direction:column;justify-content:space-between}.wallet-name{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:700}.wallet-dot{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800}.wallet strong{display:block;margin:10px 0 8px;font-size:20px;font-weight:650;letter-spacing:-.02em}.wallet-edit{align-self:flex-start;padding:0;border:0;background:transparent;color:var(--primary);font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.wallet-negative strong,.balance-warning{color:var(--danger)}.balance-warning{font-size:11px;font-weight:700}
+    .wallets{align-self:start}.wallets:not([open])>#walletGrid{display:none}.wallets-heading{margin:0;min-height:34px;cursor:pointer;list-style:none;user-select:none}.wallets-heading::-webkit-details-marker{display:none}.wallets-heading::after{content:"+";color:var(--muted);font-size:19px;font-weight:400;line-height:1}.wallets[open]>.wallets-heading{margin-bottom:16px}.wallets[open]>.wallets-heading::after{content:"−";color:var(--primary)}
+    .filters{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.filters select{width:auto;min-height:36px;min-width:116px;font-size:12px}.date-range{display:flex;align-items:flex-end;gap:8px}.date-range label,.balance-form label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.date-range input{width:138px;min-height:36px;padding:0 8px;font-size:12px}.date-range .btn{min-height:36px;padding:0 10px;font-size:11px}
+    .activity-list{display:flex;flex-direction:column}.tx{display:grid;grid-template-columns:42px minmax(0,1fr) auto 34px 36px;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid var(--line)}.tx:last-child{border-bottom:0}.tx-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:9px;background:var(--danger-soft);color:var(--danger);font-weight:700}.tx.income .tx-icon{background:var(--primary-soft);color:var(--primary)}.tx-main strong{display:block;font-size:13px;font-weight:700}.tx-main span{display:block;margin-top:4px;color:var(--muted);font-size:12px}.tx-amount{font-size:13px;font-weight:700}.tx-amount.expense{color:var(--danger)}.tx-amount.income{color:var(--primary)}.delete-btn,.edit-btn{border:0;background:transparent;width:36px;height:36px;border-radius:7px}.delete-btn{color:var(--muted)}.delete-btn:hover{background:var(--danger-soft);color:var(--danger)}.edit-btn{color:var(--primary);width:34px;font-size:16px}.edit-btn:hover{background:var(--primary-soft)}.empty{padding:34px;text-align:center;color:var(--muted);font-size:13px}
+    .dialog{width:min(420px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.25)}.dialog::backdrop{background:rgba(16,23,27,.48);backdrop-filter:blur(3px)}.balance-form{display:grid;gap:14px;padding:24px}.balance-form h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600}.balance-form p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.balance-form input,.balance-form select{min-height:44px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+    .settings-dialog{width:min(500px,calc(100% - 24px));max-height:min(84vh,720px);max-height:min(84dvh,720px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.settings-content{padding:20px 22px 22px}.settings-header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:-20px -22px 8px;padding:18px 22px 14px;background:var(--surface);border-bottom:1px solid var(--line)}.settings-header h2{margin:0;font:600 23px Georgia,"Times New Roman",serif}.settings-header p{margin:4px 0 0;color:var(--muted);font-size:11px}.settings-close{flex:none}
+    .settings-group{margin:0;border-bottom:1px solid var(--line)}.settings-group>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none;user-select:none}.settings-group>summary::-webkit-details-marker{display:none}.settings-group>summary::after{content:"+";color:var(--muted);font-size:19px;font-weight:400;line-height:1}.settings-group[open]>summary::after{content:"−";color:var(--primary)}.settings-group>summary h3{margin:0;font-size:13px;font-weight:750;letter-spacing:.01em}.settings-group[open]>summary{color:var(--primary)}.settings-panel{padding:0 0 10px}
+    .setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.setting-copy strong{display:block;font-size:12px}.setting-copy small{display:block;margin-top:2px;color:var(--muted);font-size:10px;line-height:1.3}.setting-row select{width:196px;min-height:36px}.setting-row .btn{flex:none;min-height:35px;padding:0 11px;font-size:11px}.settings-links{display:flex;flex-wrap:wrap;gap:8px}.settings-links a{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:var(--primary);font-size:11px;font-weight:700;text-decoration:none}.settings-links a:hover{border-color:var(--primary);background:var(--primary-soft)}.update-status{min-height:0;margin:4px 0 0;color:var(--muted);font-size:10px}
+    #installBtn:not([hidden])+#installUnavailable{display:none}
+    .file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .toast{position:fixed;left:50%;bottom:24px;display:flex;align-items:center;gap:14px;transform:translate(-50%,12px);background:var(--text);color:var(--surface);border-radius:10px;padding:11px 15px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast-action{border:0;background:transparent;color:var(--gold);padding:4px 0;font:inherit;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    .section-heading h2::after{content:"";display:block;width:28px;height:2px;margin-top:8px;background:var(--gold)}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:2px}
+    [hidden]{display:none!important}
+    /* Superb GPU-composited motion (90-120Hz+ tuned) */
+    .dialog{
+      opacity:0;
+      transform:translate3d(0,14px,0) scale(.965);
+      transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),overlay .26s allow-discrete,display .26s allow-discrete;
+      contain:layout style paint;
+    }
+    .dialog[open]{opacity:1;transform:translate3d(0,0,0) scale(1)}
+    @starting-style{.dialog[open]{opacity:0;transform:translate3d(0,14px,0) scale(.965)}}
+    .dialog::backdrop{
+      background:rgba(16,23,27,.58);
+      opacity:0;
+      transition:opacity .2s cubic-bezier(.16,1,.3,1),overlay .2s allow-discrete,display .2s allow-discrete;
+    }
+    .dialog[open]::backdrop{opacity:1}
+    @starting-style{.dialog[open]::backdrop{opacity:0}}
+    @media (hover:hover) and (pointer:fine){.dialog::backdrop{backdrop-filter:blur(4px)}}
+
+    .wallets,.settings-group{overflow:clip}
+    .wallets>.wallet-grid,.settings-group>.settings-panel{
+      transform-origin:top center;
+    }
+    .wallets-heading::after,.settings-group>summary::after{
+      transition:transform .24s cubic-bezier(.34,1.56,.64,1),color .16s ease;
+    }
+    .wallets[open]>.wallets-heading::after,.settings-group[open]>summary::after{
+      transform:rotate(45deg);
     }
 
-    /* =========================================================================
-       Base & Live Water Canvas Layer
-       ========================================================================= */
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      position: relative;
+    .icon-btn,.btn,.segmented button{
+      transition:transform .16s cubic-bezier(0.22, 1, 0.36, 1),background-color .14s ease,border-color .14s ease,box-shadow .14s ease;
     }
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-    [hidden] { display: none !important; }
-    .num { font-variant-numeric: tabular-nums; }
-
-    #waterBgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.72;
-      transition: opacity 0.25s ease;
+    .icon-btn:active,.btn:active,.segmented button:active{transform:scale(.97)}
+    .tx{
+      transition:transform .18s cubic-bezier(.16,1,.3,1),opacity .18s ease;
     }
-    html[data-water="off"] #waterBgCanvas { opacity: 0; }
-    html[data-water="subtle"] #waterBgCanvas { opacity: 0.38; }
-    html[data-water="vivid"] #waterBgCanvas { opacity: 0.92; }
-
-    .app {
-      position: relative;
-      z-index: 1;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 24px 68px;
-    }
-
-    /* Update Banner */
-    .update-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 18px; padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
-      background: color-mix(in srgb, var(--primary-soft) 90%, var(--surface));
-      backdrop-filter: blur(10px);
-      font-size: 13px; font-weight: 600;
-      box-shadow: var(--shadow);
-    }
-
-    /* Topbar */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      margin-bottom: 24px; padding-bottom: 16px;
-      border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
-    }
-    .brand { display: flex; align-items: center; gap: 13px; }
-    .brand-mark {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: var(--hero); color: var(--hero-text);
-      display: grid; place-items: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-      border: 1px solid color-mix(in srgb, var(--hero-text) 18%, transparent);
-    }
-    .brand h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
-    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
-
-    .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .sense-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 11px; border-radius: 999px;
-      background: color-mix(in srgb, var(--surface) 82%, transparent);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--line);
-      font-size: 11px; font-weight: 700; color: var(--muted);
-    }
-    .sense-dot {
-      width: 7px; height: 7px; border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
-    }
-
-    .btn, .icon-btn {
-      border: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(8px);
-      color: var(--text);
-      min-height: 40px; padding: 0 13px; border-radius: var(--radius-ctrl);
-      font-size: 13px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .icon-btn { width: 40px; padding: 0; }
-    .btn:hover, .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
-    .btn-danger { background: var(--danger); border-color: var(--danger); color: #ffffff; }
-    .btn-sm { min-height: 33px; padding: 0 10px; font-size: 12px; }
-
-    /* Grid & Cards */
-    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-    .card {
-      background: color-mix(in srgb, var(--surface) 86%, transparent);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    /* Hero Summary with Embedded Shallow-Water Surface */
-    .summary {
-      grid-column: span 7;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
-      min-height: 210px;
-    }
-    .summary-main {
-      position: relative;
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 24px;
-      color: var(--hero-text);
-      background: linear-gradient(155deg, var(--hero), var(--water-deep));
-      overflow: hidden;
-    }
-    .hero-water-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.78;
-    }
-    .summary-main > *:not(.hero-water-canvas) { position: relative; z-index: 1; }
-    .summary-main small, .metric small {
-      display: block; margin-bottom: 8px;
-      font-size: 10px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; opacity: 0.82;
-    }
-    .summary-main strong { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.04em; line-height: 1.08; overflow-wrap: anywhere; }
-    .summary-main .trend { margin-top: 14px; font-size: 12px; font-weight: 600; }
-    .metric {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 20px; border-left: 1px solid var(--line);
-    }
-    .metric small { color: var(--muted); opacity: 1; }
-    .metric strong { font-size: clamp(18px, 1.9vw, 22px); overflow-wrap: anywhere; }
-    .metric .sub { margin-top: 6px; font-size: 11px; color: var(--muted); }
-
-    /* Composer */
-    .quick { grid-column: span 5; padding: 22px; }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .section-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 600; }
-    .section-heading h2::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 7px; background: var(--accent); }
-    .segmented {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
-      background: var(--surface-alt); border-radius: var(--radius-ctrl); padding: 3px; margin-bottom: 12px;
-    }
-    .segmented button { border: 0; background: transparent; color: var(--muted); min-height: 35px; border-radius: 7px; font-size: 12px; font-weight: 700; }
-    .segmented button.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
-    .form-grid { display: grid; grid-template-columns: 1fr 126px; gap: 9px; }
-    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 94px; gap: 9px; margin-top: 9px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label, .modal-form label {
-      color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      display: flex; flex-direction: column; gap: 5px;
-    }
-    input, select, textarea {
-      width: 100%; min-height: 41px; border: 1px solid var(--line); border-radius: var(--radius-ctrl);
-      background: var(--surface); color: var(--text); outline: none; padding: 0 11px; font-size: 13px;
-    }
-    textarea { padding: 10px; min-height: 112px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; resize: vertical; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--primary-soft); }
-
-    /* Wallets with Floating Coin Canvas */
-    .wallets, .activity { grid-column: span 12; padding: 22px; }
-    .wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .wallet {
-      position: relative;
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--accent);
-      border-radius: 13px;
-      padding: 16px 18px;
-      background: linear-gradient(155deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface-alt) 85%, transparent));
-      min-height: 138px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      overflow: hidden;
-      transition: transform 0.18s, border-color 0.18s;
-    }
-    .wallet:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .wallet-coin-canvas {
-      position: absolute;
-      right: 8px;
-      bottom: 6px;
-      width: 78px;
-      height: 78px;
-      pointer-events: none;
-      opacity: 0.92;
-    }
-    .wallet > *:not(.wallet-coin-canvas) { position: relative; z-index: 1; }
-    .wallet-name { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 700; }
-    .wallet-dot {
-      width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
-      background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 800;
-    }
-    .wallet strong { display: block; margin: 10px 0 6px; font-size: 21px; letter-spacing: -0.02em; }
-    .wallet-negative strong, .balance-warning { color: var(--danger); }
-    .balance-warning { font-size: 11px; font-weight: 700; }
-    .link-btn {
-      align-self: flex-start; padding: 0; border: 0; background: transparent;
-      color: var(--primary); font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
-    }
-
-    /* Filters & Activity */
-    .activity-heading { align-items: flex-start; flex-wrap: wrap; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
-    .filters input[type="search"] { width: 190px; min-height: 36px; font-size: 12px; }
-    .filters select { width: auto; min-width: 118px; min-height: 36px; font-size: 12px; }
-    .date-range { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
-    .date-range label { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; display: flex; flex-direction: column; gap: 4px; }
-    .date-range input { width: 134px; min-height: 36px; padding: 0 8px; font-size: 12px; }
-
-    .activity-list { display: flex; flex-direction: column; }
-    .tx {
-      display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 34px 36px;
-      align-items: center; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line);
-    }
-    .tx:last-child { border-bottom: 0; }
-    .tx-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; background: var(--danger-soft); color: var(--danger); }
-    .tx.income .tx-icon { background: var(--income-soft); color: var(--income); }
-    .tx.transfer .tx-icon { background: var(--transfer-soft); color: var(--transfer); }
-    .tx-main strong { display: block; font-size: 13px; }
-    .tx-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 3px; color: var(--muted); font-size: 12px; }
-    .pill { padding: 1px 8px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--line); font-size: 10px; font-weight: 700; color: var(--text); }
-    .tx-amount { font-size: 13px; font-weight: 700; white-space: nowrap; }
-    .tx.income .tx-amount { color: var(--income); }
-    .tx.expense .tx-amount { color: var(--danger); }
-    .tx.transfer .tx-amount { color: var(--transfer); }
-    .icon-action { border: 0; background: transparent; color: var(--muted); width: 34px; height: 36px; border-radius: 8px; font-size: 15px; }
-    .icon-action.edit:hover { background: var(--primary-soft); color: var(--primary); }
-    .icon-action.delete:hover { background: var(--danger-soft); color: var(--danger); }
-    .empty { padding: 32px; text-align: center; color: var(--muted); font-size: 13px; }
-
-    /* Design-Matched Settings Dialog (4 Groups) */
-    dialog {
-      width: min(520px, calc(100% - 24px)); padding: 0;
-      border: 1px solid var(--line); border-radius: var(--radius-card);
-      background: var(--surface); color: var(--text); box-shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
-    }
-    dialog::backdrop { background: rgba(12, 18, 26, 0.56); backdrop-filter: blur(3px); }
-    .settings-dialog { max-height: min(86vh, 760px); overflow: auto; }
-    .settings-content { padding: 20px 22px 24px; }
-    .settings-header {
-      position: sticky; top: 0; z-index: 2;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      margin: -20px -22px 10px; padding: 16px 22px 14px;
-      background: var(--surface); border-bottom: 1px solid var(--line);
-    }
-    .settings-header h2 { margin: 0; font: 600 22px Georgia, "Times New Roman", serif; }
-    .settings-header p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
-    .settings-group { border-bottom: 1px solid var(--line); }
-    .settings-group > summary {
-      display: flex; align-items: center; justify-content: space-between;
-      min-height: 50px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 750;
-    }
-    .settings-group > summary::-webkit-details-marker { display: none; }
-    .settings-group > summary::after { content: "+"; color: var(--muted); font-size: 18px; }
-    .settings-group[open] > summary::after { content: "−"; color: var(--primary); }
-    .setting-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      min-height: 52px; padding: 9px 0;
-      border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-    }
-    .setting-row strong { display: block; font-size: 12px; }
-    .setting-row small { display: block; color: var(--muted); font-size: 11px; }
-    .setting-row select { width: 175px; min-height: 36px; }
-    .settings-links { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 14px; }
-    .settings-links a {
-      padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px;
-      color: var(--primary); font-size: 12px; font-weight: 700; text-decoration: none;
-    }
-    .settings-links a:hover { border-color: var(--primary); background: var(--primary-soft); }
-
-    .modal-form { padding: 22px; display: grid; gap: 12px; }
-    .modal-form h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 20px; }
-    .modal-form p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-
-    /* Toast */
-    .toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 18px);
-      background: var(--primary); color: var(--primary-ink); border-radius: 10px;
-      padding: 11px 16px; font-size: 13px; font-weight: 700; opacity: 0;
-      pointer-events: none; transition: 0.22s; z-index: 50;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    @media (prefers-reduced-motion: reduce) {
-      #waterBgCanvas, .hero-water-canvas, .wallet-coin-canvas { display: none; }
-    }
-    @media (max-width: 920px) {
-      .summary, .quick { grid-column: span 12; }
-      .summary { grid-template-columns: 1.3fr 1fr 1fr; }
-    }
-    @media (max-width: 640px) {
-      .app { padding: 16px 14px 60px; }
-      .summary { grid-template-columns: 1fr 1fr; min-height: 0; }
-      .summary-main { grid-column: span 2; min-height: 124px; height: 124px; max-height: 124px; padding: 16px 18px; overflow: hidden; }
-      .summary-main strong { font-size: 28px; }
-      .summary-main .trend { margin-top: 8px; }
-      .metric { border-left: 0; border-top: 1px solid var(--line); padding: 14px 16px; }
-      .metric:last-child { border-left: 1px solid var(--line); }
-      .wallet-grid, .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
-      .filters input[type="search"], .filters select, .date-range, .date-range input { width: 100%; }
-      .tx { grid-template-columns: 36px minmax(0, 1fr) auto 30px 30px; gap: 6px; }
-    }
+    .toast{transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.34,1.36,.64,1)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}#waveCanvas{display:none!important}}
+    @media(max-width:800px){.app{padding:16px}.topbar{margin-bottom:18px}.brand p{display:none}.summary,.quick{grid-column:span 12}.summary{grid-template-columns:1.3fr 1fr 1fr}.summary-main{padding:18px}.summary-main strong{font-size:32px}.wallet-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){.brand img{width:42px;height:42px}.brand h1{font-size:17px}.summary{grid-template-columns:1fr 1fr}.summary-main{grid-column:span 2}.metric{border-left:0;border-top:1px solid var(--line)}.metric:last-child{border-left:1px solid var(--line)}.wallet-grid{grid-template-columns:1fr}.wallet{min-height:104px}.form-row,.submit-row{grid-template-columns:1fr}.activity-heading{align-items:flex-start;flex-direction:column}.filters{width:100%;align-items:stretch}.filters select{width:100%}.date-range{display:grid;grid-template-columns:1fr 1fr}.date-range input{width:100%}.date-range .btn{grid-column:1/-1}.tx{grid-template-columns:36px minmax(0,1fr) auto 30px 30px;gap:5px}.tx-main span{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.settings-content{padding:18px}.settings-header{margin:-18px -18px 6px;padding:15px 18px 12px}.setting-row{gap:8px}.setting-row select{width:168px;flex:none}}
   </style>
 </head>
 <body>
-  <!-- Full-viewport gravity-driven shallow-water & ripple canvas -->
-  <canvas id="waterBgCanvas" aria-hidden="true"></canvas>
-
   <main class="app">
-    <!-- Non-destructive Update Banner -->
-    <div id="updateBanner" class="update-banner" role="region" aria-label="Update available" hidden>
-      <span>Update ready — Reload to activate v1.2.0 service worker without losing in-progress edits.</span>
-      <div style="display:flex;gap:6px;">
-        <button id="reloadBannerBtn" class="btn btn-primary btn-sm" type="button">Reload</button>
-        <button id="dismissBannerBtn" class="btn btn-sm" type="button">Later</button>
-      </div>
+    <div id="updateBanner" class="update-banner" role="region" aria-label="App update available" hidden>
+      <span>A new version of Kwacha Cuban is ready.</span>
+      <button id="reloadUpdateBtn" class="btn btn-primary" type="button">Reload</button>
     </div>
-
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="12" fill="#e0b463" stroke="#fff4d6" stroke-width="1.5" />
-            <text x="16" y="20.5" text-anchor="middle" fill="#1e2934" font-family="Georgia, serif" font-weight="700" font-size="14">K</text>
-          </svg>
-        </div>
-        <div>
-          <h1>Kwacha Cuban</h1>
-          <p>Live water PWA · Gravity &amp; device senses preview</p>
-        </div>
+        <img src="./icon-192.png" alt="" />
+        <div><h1>Kwacha Cuban</h1><p>Personal wallet tracker</p></div>
       </div>
       <div class="actions">
-        <span id="senseStatusPill" class="sense-pill" title="Active gravity/sensor source">
-          <span class="sense-dot" aria-hidden="true"></span>
-          <span id="senseSourceText">Fallback tilt</span>
-        </span>
-        <button id="toggleBannerBtn" class="btn btn-sm" type="button">Simulate update</button>
-        <button id="resetSampleBtn" class="btn btn-sm" type="button">Reset sample</button>
         <button id="settingsBtn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">⚙</button>
       </div>
     </header>
-
     <div class="grid">
       <section class="card summary" aria-label="Financial summary">
-        <div class="summary-main">
-          <canvas id="heroWaterCanvas" class="hero-water-canvas" aria-hidden="true"></canvas>
-          <small>Total balance</small>
-          <strong id="totalBalance" class="num">MK 0</strong>
-          <span class="trend" id="balanceTrend">Across 3 wallets</span>
-        </div>
-        <div class="metric">
-          <small id="incomePeriodLabel">This month in</small>
-          <strong id="monthIncome" class="num">MK 0</strong>
-          <span class="sub">Excludes transfers</span>
-        </div>
-        <div class="metric">
-          <small id="expensePeriodLabel">This month out</small>
-          <strong id="monthExpense" class="num">MK 0</strong>
-          <span id="feesSummary" class="sub num">Fees: MK 0</span>
-        </div>
+        <div class="summary-main"><canvas id="balanceWaterCanvas" class="card-water" aria-hidden="true"></canvas><small>Total balance</small><strong id="totalBalance">MK 0</strong><span class="trend" id="balanceTrend">Across 3 wallets</span></div>
+        <div class="metric"><small id="incomePeriodLabel">This month in</small><strong id="monthIncome">MK 0</strong></div>
+        <div class="metric"><small id="expensePeriodLabel">This month out</small><strong id="monthExpense">MK 0</strong></div>
       </section>
-
-      <section class="card quick" aria-label="New transaction">
+      <section class="card quick">
         <div class="section-heading"><h2>New transaction</h2></div>
-        <div class="segmented" role="tablist" aria-label="Transaction type">
-          <button id="tabExpense" class="active" type="button">Expense</button>
-          <button id="tabIncome" type="button">Income</button>
-          <button id="tabTransfer" type="button">Transfer</button>
+        <div class="segmented" aria-label="Transaction type">
+          <button id="expenseTab" class="active" type="button">Expense</button>
+          <button id="incomeTab" type="button">Income</button>
         </div>
         <form id="txForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="txDesc">Description</label>
-              <input id="txDesc" type="text" maxlength="80" placeholder="e.g. Chipuku groceries" required />
-            </div>
-            <div class="field">
-              <label for="txAmt">Amount (MK)</label>
-              <input id="txAmt" type="number" min="1" step="1" placeholder="0" required />
-            </div>
+          <div class="form-row">
+            <div class="field"><label for="txDesc">Description</label><input id="txDesc" type="text" maxlength="80" placeholder="e.g. Groceries" required /></div>
+            <div class="field"><label for="txAmt">Amount (MK, in 100s)</label><input id="txAmt" type="number" min="0" step="100" placeholder="0" required /></div>
           </div>
-          <div id="standardFields" class="form-grid-3">
-            <div class="field">
-              <label for="txWallet">Wallet</label>
-              <select id="txWallet">
-                <option value="Cash">Cash</option>
-                <option value="Airtel Money">Airtel Money</option>
-                <option value="Mpamba">Mpamba</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="txCategory">Category</label>
-              <select id="txCategory"></select>
-            </div>
-            <div class="field">
-              <label aria-hidden="true">&nbsp;</label>
-              <button class="btn btn-primary" type="submit">Add</button>
-            </div>
-          </div>
-          <div id="transferFields" class="form-grid-3" hidden>
-            <div class="field">
-              <label for="txFromWallet">From wallet</label>
-              <select id="txFromWallet">
-                <option value="Mpamba">Mpamba</option>
-                <option value="Airtel Money">Airtel Money</option>
-                <option value="Cash">Cash</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="txToWallet">To wallet</label>
-              <select id="txToWallet">
-                <option value="Cash">Cash</option>
-                <option value="Airtel Money">Airtel Money</option>
-                <option value="Mpamba">Mpamba</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="txFee">Fee (MK)</label>
-              <input id="txFee" type="number" min="0" step="1" value="0" />
-            </div>
-            <button class="btn btn-primary" type="submit" style="grid-column:1/-1;margin-top:4px;">Record transfer</button>
+          <div class="submit-row">
+            <select id="txWallet" aria-label="Wallet"><option value="Cash">Cash</option><option value="Airtel Money">Airtel Money</option><option value="Mpamba">Mpamba</option></select>
+            <button class="btn btn-primary" type="submit">Add</button>
           </div>
         </form>
       </section>
-
-      <section class="card wallets" aria-label="My wallets">
-        <div class="section-heading"><h2>My wallets</h2></div>
-        <div id="walletGrid" class="wallet-grid"></div>
-      </section>
-
-      <section class="card activity" aria-label="Recent activity">
+      <details class="card wallets"><summary class="section-heading wallets-heading"><h2>My wallets</h2></summary><div id="walletGrid" class="wallet-grid"></div></details>
+      <section class="card activity">
         <div class="section-heading activity-heading">
           <h2>Recent activity</h2>
           <div class="filters">
-            <input id="searchInput" type="search" placeholder="Search description..." aria-label="Search transactions" />
-            <select id="typeFilter" aria-label="Filter by transaction type">
-              <option value="all">All types</option>
-              <option value="expense">Expenses</option>
-              <option value="income">Income</option>
-              <option value="transfer">Transfers</option>
-            </select>
-            <select id="categoryFilter" aria-label="Filter by category">
-              <option value="all">All categories</option>
-            </select>
-            <select id="walletFilter" aria-label="Filter by wallet">
-              <option value="all">All wallets</option>
-              <option value="Cash">Cash</option>
-              <option value="Airtel Money">Airtel Money</option>
-              <option value="Mpamba">Mpamba</option>
-            </select>
-            <div class="date-range">
-              <label>From<input id="dateFrom" type="date" /></label>
-              <label>To<input id="dateTo" type="date" /></label>
-              <button id="clearDates" class="btn btn-sm" type="button">Clear</button>
+            <select id="typeFilter" aria-label="Filter by transaction type"><option value="all">All activity</option><option value="expense">Expenses</option><option value="income">Income</option></select>
+            <select id="walletFilter" aria-label="Filter by wallet"><option value="all">All wallets</option><option value="Cash">Cash</option><option value="Airtel Money">Airtel Money</option><option value="Mpamba">Mpamba</option></select>
+            <div class="date-range" aria-label="Filter by date range">
+              <label>From<input id="dateFrom" type="date" aria-label="From date" /></label>
+              <label>To<input id="dateTo" type="date" aria-label="To date" /></label>
+              <button id="clearDates" class="btn" type="button">Clear dates</button>
             </div>
           </div>
         </div>
@@ -602,1015 +188,664 @@
       </section>
     </div>
   </main>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Design-Matched Settings Dialog (4 Groups) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMessage"></span><button id="toastAction" class="toast-action" type="button" hidden></button></div>
   <dialog id="settingsDialog" class="dialog settings-dialog" aria-labelledby="settingsTitle">
     <div class="settings-content">
       <div class="settings-header">
-        <div>
-          <h2 id="settingsTitle">Settings</h2>
-          <p>Appearance, data, senses, and policies</p>
-        </div>
-        <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">×</button>
+        <div><h2 id="settingsTitle">Settings</h2><p>Preferences and app information</p></div>
+        <button id="closeSettings" class="icon-btn settings-close" type="button" aria-label="Close settings">×</button>
       </div>
-
       <details class="settings-group" open>
-        <summary>Appearance</summary>
-        <div class="setting-row">
-          <div><strong>Theme</strong><small>System, light, or dark</small></div>
-          <select id="themeSelect" aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </div>
-        <div class="setting-row">
-          <div><strong>Color palette</strong><small>Charcoal, Teal, or Plum</small></div>
-          <select id="paletteSelect" aria-label="Color palette">
-            <option value="charcoal">Charcoal &amp; Cobalt</option>
-            <option value="teal">Teal &amp; Coral</option>
-            <option value="plum">Plum &amp; Copper</option>
-          </select>
-        </div>
-      </details>
-
-      <details class="settings-group" open>
-        <summary>Your data</summary>
-        <div class="setting-row">
-          <div><strong>Backup JSON</strong><small>Preview or download schema v2</small></div>
-          <div style="display:flex;gap:6px;">
-            <button id="previewBackupBtn" class="btn btn-sm" type="button">Preview</button>
-            <button id="downloadBackupBtn" class="btn btn-sm" type="button">Download</button>
+        <summary><h3>Appearance</h3></summary>
+        <div class="settings-panel">
+          <div class="setting-row">
+            <div class="setting-copy"><strong>Theme</strong><small>System, light, or dark</small></div>
+            <select id="themeSelect" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><strong>Color palette</strong><small>Choose your app colors</small></div>
+            <select id="paletteSelect" aria-label="Color palette"><option value="charcoal">Charcoal &amp; Cobalt</option><option value="teal">Teal &amp; Coral</option><option value="plum">Plum &amp; Copper</option></select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-copy"><strong>Ambient waves</strong><small id="waveStatus">Gentle drift (non-sensor fallback)</small></div>
+            <select id="waveSelect" aria-label="Ambient waves mode">
+              <option value="drift">Gentle drift (Recommended)</option>
+              <option value="tilt">Device tilt (opt-in)</option>
+              <option value="off">Off</option>
+            </select>
           </div>
         </div>
-        <div class="setting-row">
-          <div><strong>Restore JSON</strong><small>Validated replace with rollback</small></div>
-          <button id="restoreBtn" class="btn btn-sm" type="button">Choose file</button>
-          <input id="restoreFile" class="file-input" type="file" accept="application/json,.json" />
-        </div>
-        <div class="setting-row">
-          <div><strong>Export CSV</strong><small>Spreadsheet-ready ledger</small></div>
-          <button id="exportCsvBtn" class="btn btn-sm" type="button">Export CSV</button>
-        </div>
-        <div style="padding:4px 0 12px;">
-          <textarea id="backupPreview" readonly placeholder="Click “Preview” to inspect backup JSON..."></textarea>
-        </div>
       </details>
-
-      <details class="settings-group" open>
-        <summary>App &amp; Senses</summary>
-        <div class="setting-row">
-          <div><strong>Water physics</strong><small>Shallow waves &amp; floating coins</small></div>
-          <select id="waterIntensitySelect" aria-label="Water physics intensity">
-            <option value="off">Off</option>
-            <option value="subtle">Subtle</option>
-            <option value="medium">Medium</option>
-            <option value="vivid">Vivid</option>
-          </select>
-        </div>
-        <div class="setting-row">
-          <div><strong>Sensor tilt gravity</strong><small id="sensorReadout">gx: 0.00 · gy: 1.00</small></div>
-          <div style="display:flex;gap:6px;">
-            <button id="sensorToggleBtn" class="btn btn-sm" type="button" aria-pressed="true">Enabled</button>
-            <button id="calibrateBtn" class="btn btn-sm" type="button">Calibrate</button>
-          </div>
-        </div>
-        <div class="setting-row">
-          <div><strong>Ripple sound</strong><small>Web Audio water drops (muted default)</small></div>
-          <button id="soundToggleBtn" class="btn btn-sm" type="button" aria-pressed="false">Off</button>
-        </div>
-        <div class="setting-row">
-          <div><strong>Updates · <span id="appVersion" class="num">1.2.0</span></strong><small id="updateStatus">Ready to check</small></div>
-          <button id="checkUpdatesBtn" class="btn btn-sm" type="button">Check</button>
-        </div>
-        <div class="setting-row">
-          <div><strong>Install PWA</strong><small id="installHint">Android/Desktop prompt or iOS Share → Add to Home Screen</small></div>
-          <button id="installBtn" class="btn btn-primary btn-sm" type="button" hidden>Install</button>
-        </div>
-      </details>
-
       <details class="settings-group">
-        <summary>About &amp; policies</summary>
-        <nav class="settings-links" aria-label="About and policy links">
-          <a href="https://cypress212.github.io/KwachaCuban/" target="_blank" rel="noopener noreferrer">Project website ↗</a>
-          <a href="./privacy.html">Privacy policy</a>
-          <a href="./terms.html">Terms of use</a>
-        </nav>
+        <summary><h3>Your data</h3></summary>
+        <div class="settings-panel">
+          <div class="setting-row"><div class="setting-copy"><strong>Backup</strong><small>Download all balances and transactions</small></div><button id="backupBtn" class="btn" type="button">Download</button></div>
+          <div class="setting-row"><div class="setting-copy"><strong>Restore</strong><small>Replace current data from a backup</small></div><button id="restoreBtn" class="btn" type="button">Choose file</button></div>
+          <input id="restoreFile" class="file-input" type="file" accept="application/json,.json" aria-label="Choose backup file" />
+          <div class="setting-row"><div class="setting-copy"><strong>Export transactions</strong><small>Save a spreadsheet-friendly CSV</small></div><button id="exportBtn" class="btn" type="button">Export CSV</button></div>
+        </div>
+      </details>
+      <details class="settings-group">
+        <summary><h3>App</h3></summary>
+        <div class="settings-panel">
+          <div class="setting-row"><div class="setting-copy"><strong>Updates <span class="version">· <span id="appVersion">1.1.0</span></span></strong><p id="updateStatus" class="update-status" role="status" aria-live="polite"></p></div><button id="checkUpdatesBtn" class="btn" type="button">Check</button></div>
+          <div class="setting-row"><div class="setting-copy"><strong>Install app</strong><small id="installUnavailable">Available on supported devices</small></div><button id="installBtn" class="btn btn-primary" type="button" hidden>Install</button></div>
+        </div>
+      </details>
+      <details class="settings-group">
+        <summary><h3>About &amp; policies</h3></summary>
+        <div class="settings-panel">
+          <nav class="settings-links" aria-label="About and policy links">
+            <a id="projectWebsite" href="https://cypress212.github.io/KwachaCuban/" target="_blank" rel="noopener noreferrer">Project website ↗</a>
+            <a href="./privacy.html">Privacy policy</a>
+            <a href="./terms.html">Terms of use</a>
+          </nav>
+        </div>
       </details>
     </div>
   </dialog>
-
-  <!-- Set / Reconcile Wallet Balance Modal -->
   <dialog id="balanceDialog" class="dialog" aria-labelledby="balanceDialogTitle">
-    <form id="balanceForm" class="modal-form">
-      <h2 id="balanceDialogTitle">Set / reconcile balance</h2>
-      <label>Wallet
-        <select id="balanceWallet">
-          <option value="Cash">Cash</option>
-          <option value="Airtel Money">Airtel Money</option>
-          <option value="Mpamba">Mpamba</option>
-        </select>
-      </label>
-      <label>Actual balance (MK)<input id="balanceAmount" type="number" step="1" required /></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:12px;color:var(--text);">
-        <input id="reconcileAudit" type="checkbox" checked style="width:auto;min-height:auto;" />
-        Record an audit reconciliation entry for the difference
-      </label>
-      <div class="modal-actions">
-        <button id="cancelBalance" class="btn" type="button">Cancel</button>
-        <button class="btn btn-primary" type="submit">Save balance</button>
-      </div>
+    <form id="balanceForm" class="balance-form">
+      <h2 id="balanceDialogTitle">Set wallet balance</h2>
+      <label for="balanceWallet">Wallet<select id="balanceWallet"><option value="Cash">Cash</option><option value="Airtel Money">Airtel Money</option><option value="Mpamba">Mpamba</option></select></label>
+      <label for="balanceAmount">Starting balance (MK, in 100s)<input id="balanceAmount" type="number" min="0" step="100" required /></label>
+      <p>Enter the amount currently in this wallet. New transactions will increase or reduce this balance.</p>
+      <div class="dialog-actions"><button id="cancelBalance" class="btn" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save balance</button></div>
     </form>
   </dialog>
-
-  <!-- Edit Transaction Modal -->
   <dialog id="editDialog" class="dialog" aria-labelledby="editDialogTitle">
-    <form id="editForm" class="modal-form">
+    <form id="editForm" class="balance-form">
       <h2 id="editDialogTitle">Edit transaction</h2>
-      <label>Description<input id="editDesc" type="text" maxlength="80" required /></label>
-      <label>Amount (MK)<input id="editAmount" type="number" min="1" step="1" required /></label>
-      <label>Category<select id="editCategory"></select></label>
-      <label>Date<input id="editDate" type="date" required /></label>
-      <div id="editStandardWrap">
-        <label>Wallet
-          <select id="editWallet">
-            <option value="Cash">Cash</option>
-            <option value="Airtel Money">Airtel Money</option>
-            <option value="Mpamba">Mpamba</option>
-          </select>
-        </label>
-      </div>
-      <div id="editTransferWrap" hidden style="display:grid;gap:10px;">
-        <label>From wallet
-          <select id="editFromWallet">
-            <option value="Cash">Cash</option>
-            <option value="Airtel Money">Airtel Money</option>
-            <option value="Mpamba">Mpamba</option>
-          </select>
-        </label>
-        <label>To wallet
-          <select id="editToWallet">
-            <option value="Cash">Cash</option>
-            <option value="Airtel Money">Airtel Money</option>
-            <option value="Mpamba">Mpamba</option>
-          </select>
-        </label>
-        <label>Fee (MK)<input id="editFee" type="number" min="0" step="1" value="0" /></label>
-      </div>
-      <div class="modal-actions">
-        <button id="cancelEdit" class="btn" type="button">Cancel</button>
-        <button class="btn btn-primary" type="submit">Save changes</button>
-      </div>
+      <label for="editDesc">Description<input id="editDesc" type="text" maxlength="80" required /></label>
+      <label for="editAmount">Amount (MK, in 100s)<input id="editAmount" type="number" min="0" step="100" required /></label>
+      <label for="editDate">Date<input id="editDate" type="date" required /></label>
+      <label for="editWallet">Wallet<select id="editWallet"><option value="Cash">Cash</option><option value="Airtel Money">Airtel Money</option><option value="Mpamba">Mpamba</option></select></label>
+      <p>Changing the wallet or amount will update the affected wallet balances.</p>
+      <div class="dialog-actions"><button id="cancelEdit" class="btn" type="button">Cancel</button><button class="btn btn-primary" type="submit">Save changes</button></div>
     </form>
   </dialog>
-
-  <!-- Accessible Confirmation Modal -->
   <dialog id="confirmDialog" class="dialog" aria-labelledby="confirmTitle">
-    <form method="dialog" class="modal-form">
-      <h2 id="confirmTitle">Confirm</h2>
+    <form method="dialog" class="balance-form">
+      <h2 id="confirmTitle">Confirm action</h2>
       <p id="confirmMessage"></p>
-      <div class="modal-actions">
+      <div class="dialog-actions">
         <button id="confirmCancel" class="btn" type="button">Cancel</button>
-        <button id="confirmOk" class="btn btn-danger" type="submit">Confirm</button>
+        <button id="confirmOk" class="btn btn-primary" type="submit">Continue</button>
       </div>
     </form>
   </dialog>
 
   <script>
-    (() => {
-      const APP_VERSION = '1.2.0';
-      const STORAGE_KEY = 'kwacha_cuban_water_v1';
-      const WALLETS = ['Cash', 'Airtel Money', 'Mpamba'];
-      const CATEGORIES = ['Groceries', 'Transport', 'Airtime/Bundles', 'Utilities', 'Salary', 'Transfer', 'Other'];
-      const PALETTES = ['charcoal', 'teal', 'plum'];
-      const WATER_LEVELS = ['off', 'subtle', 'medium', 'vivid'];
+    const STORAGE_KEYS={wallets:'commander_v4_wallets',expenses:'commander_v4_ledger',income:'commander_v4_income',theme:'commander_v4_theme',palette:'commander_v4_palette',waves:'commander_v4_waves'};
+    const APP_VERSION='1.1.0';
+    const SITE_URL='https://cypress212.github.io/KwachaCuban/';
+    const PALETTES=['charcoal','teal','plum'];
+    const WAVE_MODES=['drift','tilt','off'];
+    const WALLETS=['Cash','Airtel Money','Mpamba'];
 
-      let composeType = 'expense';
-      let editingId = null;
-      let toastTimer = null;
-      let deferredPrompt = null;
-      let audioCtx = null;
+    const safeGet=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch{return d}};
+    const safeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+    const parseStored=(k,d)=>{try{return JSON.parse(safeGet(k,JSON.stringify(d)))}catch{return d}};
+    const makeId=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+    const normalizeId=id=>String(id);
 
-      const formatMK = (v) => `MK ${Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-      const makeId = () => (crypto && crypto.randomUUID ? crypto.randomUUID() : `tx_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`);
-      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const toLocalDateKey = (ts) => {
-        const d = new Date(Number(ts));
-        if (!Number.isFinite(d.getTime())) return '';
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    let walletBalances=parseStored(STORAGE_KEYS.wallets,{Cash:0,"Airtel Money":0,Mpamba:0});
+    let expenses=parseStored(STORAGE_KEYS.expenses,[]);
+    let income=parseStored(STORAGE_KEYS.income,[]);
+    let transactionType='expense',deferredPrompt=null,toastTimer=null,toastAction=null,editingTransaction=null,serviceWorkerRegistration=null,pendingWorker=null;
+
+    const escapeHTML=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    const formatMK=v=>`MK ${Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0})}`;
+    const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function persistState(){
+      const okW=safeSet(STORAGE_KEYS.wallets,JSON.stringify(walletBalances));
+      const okE=safeSet(STORAGE_KEYS.expenses,JSON.stringify(expenses));
+      const okI=safeSet(STORAGE_KEYS.income,JSON.stringify(income));
+      if(!okW||!okE||!okI)showToast('Storage limit reached — download a backup');
+    }
+
+    function confirmModal(message){
+      const dlg=document.getElementById('confirmDialog');
+      document.getElementById('confirmMessage').textContent=message;
+      return new Promise(resolve=>{
+        const onCancel=()=>{cleanup();resolve(false)};
+        const onClose=()=>{cleanup();resolve(dlg.returnValue==='ok')};
+        const cleanup=()=>{
+          document.getElementById('confirmCancel').removeEventListener('click',onCancel);
+          dlg.removeEventListener('close',onClose);
+        };
+        document.getElementById('confirmCancel').addEventListener('click',onCancel,{once:true});
+        dlg.addEventListener('close',onClose,{once:true});
+        document.getElementById('confirmOk').value='ok';
+        dlg.showModal();
+      });
+    }
+
+    function preferredTheme(){return safeGet(STORAGE_KEYS.theme,'system')}
+    function applyTheme(theme=preferredTheme()){
+      const effective=theme==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):theme;
+      document.documentElement.setAttribute('data-theme',effective);
+      document.getElementById('themeSelect').value=theme;
+      safeSet(STORAGE_KEYS.theme,theme);
+      updateThemeColor(effective);
+    }
+    function updateThemeColor(theme=document.documentElement.getAttribute('data-theme')){
+      const palette=document.documentElement.getAttribute('data-palette')||'charcoal';
+      const colors={
+        charcoal:{light:'#eff1f3',dark:'#151a21'},
+        teal:{light:'#f6f3ee',dark:'#151c1d'},
+        plum:{light:'#f5f1f5',dark:'#1b1720'}
+      };
+      document.querySelector('meta[name="theme-color"]').setAttribute('content',colors[palette][theme]);
+    }
+    function applyPalette(palette=safeGet(STORAGE_KEYS.palette,'charcoal')){
+      const selected=PALETTES.includes(palette)?palette:'charcoal';
+      document.documentElement.setAttribute('data-palette',selected);
+      document.getElementById('paletteSelect').value=selected;
+      safeSet(STORAGE_KEYS.palette,selected);
+      updateThemeColor();
+    }
+
+    // Card-scoped water level effect (only inside Total balance card, reflects balance ratio)
+    let waveMode=WAVE_MODES.includes(safeGet(STORAGE_KEYS.waves,'drift'))?safeGet(STORAGE_KEYS.waves,'drift'):'drift';
+    let tiltX=0,tiltY=0,targetTiltX=0,targetTiltY=0,waveRaf=0,orientationHandler=null;
+    let lastWaveTime=0,wavePhaseTime=0,scrollCooldownTimer=0;
+    let currentWaterLevel=0.14,targetWaterLevel=0.14;
+    const WATER_CAP_MK=500000;
+    const balanceWaterCanvas=document.getElementById('balanceWaterCanvas');
+    const balanceWaterCtx=balanceWaterCanvas.getContext('2d');
+    const anyDialogOpen=()=>Boolean(document.querySelector('dialog[open]'));
+    const isScrolling=()=>Boolean(scrollCooldownTimer);
+
+    function computeBalanceWaterLevel(){
+      const total=WALLETS.reduce((sum,name)=>sum+Number(walletBalances[name]||0),0);
+      if(total<=0)return 0.08;
+      const normalized=Math.min(1,Math.sqrt(total/WATER_CAP_MK));
+      return Math.max(0.14,Math.min(0.88,0.14+normalized*0.74));
+    }
+
+    function syncBalanceWaterLevel(){
+      targetWaterLevel=computeBalanceWaterLevel();
+      if(reducedMotion())currentWaterLevel=targetWaterLevel;
+    }
+
+    window.addEventListener('scroll',()=>{
+      if(waveMode==='off'||reducedMotion())return;
+      if(waveRaf){cancelAnimationFrame(waveRaf);waveRaf=0}
+      clearTimeout(scrollCooldownTimer);
+      scrollCooldownTimer=setTimeout(()=>{
+        scrollCooldownTimer=0;
+        if(!document.hidden&&!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){
+          lastWaveTime=0;
+          waveRaf=requestAnimationFrame(drawBalanceWater);
+        }
+      },120);
+    },{passive:true});
+
+    function stopOrientationListener(){
+      if(orientationHandler){
+        window.removeEventListener('deviceorientation',orientationHandler);
+        orientationHandler=null;
+      }
+    }
+    function handleOrientation(e){
+      if(typeof e.gamma!=='number'||typeof e.beta!=='number')return;
+      targetTiltX=Math.max(-1,Math.min(1,e.gamma/30));
+      targetTiltY=Math.max(-1,Math.min(1,(e.beta-45)/35));
+    }
+    async function enableTiltSensor(){
+      stopOrientationListener();
+      if(!('DeviceOrientationEvent'in window)){
+        return {ok:false,reason:'Device tilt not supported; using gentle drift.'};
+      }
+      if(typeof DeviceOrientationEvent.requestPermission==='function'){
+        try{
+          const res=await DeviceOrientationEvent.requestPermission();
+          if(res!=='granted')return {ok:false,reason:'Motion permission denied; using gentle drift.'};
+        }catch{
+          return {ok:false,reason:'Motion permission unavailable; using gentle drift.'};
+        }
+      }
+      orientationHandler=handleOrientation;
+      window.addEventListener('deviceorientation',orientationHandler,{passive:true});
+      return {ok:true,reason:'Device tilt active (falls back automatically).'};
+    }
+
+    function resizeBalanceWaterCanvas(){
+      const host=balanceWaterCanvas.parentElement;
+      if(!host)return;
+      const rect=host.getBoundingClientRect();
+      const dpr=Math.min(window.devicePixelRatio||1,1.5);
+      balanceWaterCanvas.width=Math.max(1,Math.floor(rect.width*dpr));
+      balanceWaterCanvas.height=Math.max(1,Math.floor(rect.height*dpr));
+      balanceWaterCtx.setTransform(dpr,0,0,dpr,0,0);
+    }
+
+    function drawBalanceWater(now){
+      if(waveMode==='off'||reducedMotion()||document.hidden||anyDialogOpen()||isScrolling()){waveRaf=0;lastWaveTime=0;return}
+      const host=balanceWaterCanvas.parentElement;
+      if(!host){waveRaf=0;return}
+      if(!lastWaveTime)lastWaveTime=now;
+      const dt=Math.min((now-lastWaveTime)/1000,0.05);
+      lastWaveTime=now;
+      wavePhaseTime+=dt*0.9;
+
+      const w=host.clientWidth||balanceWaterCanvas.clientWidth||1;
+      const h=host.clientHeight||balanceWaterCanvas.clientHeight||1;
+      const lerpFactor=1-Math.exp(-dt*10);
+      tiltX+=(targetTiltX-tiltX)*lerpFactor;
+      tiltY+=(targetTiltY-tiltY)*lerpFactor;
+      currentWaterLevel+=(targetWaterLevel-currentWaterLevel)*Math.min(1,dt*4.5);
+
+      const total=WALLETS.reduce((sum,name)=>sum+Number(walletBalances[name]||0),0);
+      const isNegative=total<0;
+      const baseSurfaceY=h*(1-currentWaterLevel)+(waveMode==='tilt'?tiltY*12:0);
+      const slopeShift=waveMode==='tilt'?tiltX*14:0;
+      const amp=total<=0?3.5:7.5;
+
+      balanceWaterCtx.clearRect(0,0,w,h);
+
+      const backColor=isNegative?'rgba(227,155,145,.20)':'rgba(147,197,253,.20)';
+      const frontColor=isNegative?'rgba(227,155,145,.34)':'rgba(115,169,232,.34)';
+
+      const drawLayer=(color,ampScale,freq,speed,yOffset,phase,tiltSign)=>{
+        balanceWaterCtx.beginPath();
+        balanceWaterCtx.moveTo(0,h);
+        const step=12;
+        for(let x=0;x<=w;x+=step){
+          const normX=(x/Math.max(w,1))-0.5;
+          const y=baseSurfaceY+yOffset+(normX*slopeShift*tiltSign)+Math.sin(x*freq+wavePhaseTime*speed+phase)*ampScale;
+          balanceWaterCtx.lineTo(x,y);
+        }
+        balanceWaterCtx.lineTo(w,h);
+        balanceWaterCtx.closePath();
+        balanceWaterCtx.fillStyle=color;
+        balanceWaterCtx.fill();
       };
 
-      function createSampleState() {
-        const now = Date.now();
-        const day = 86400000;
-        return {
-          schemaVersion: 2,
-          theme: 'system',
-          palette: 'charcoal',
-          water: 'medium',
-          sensorsEnabled: true,
-          soundEnabled: false,
-          wallets: { 'Cash': 88000, 'Airtel Money': 164500, 'Mpamba': 219000 },
-          transactions: [
-            { id: makeId(), type: 'income', desc: 'Salary payout', amt: 440000, fee: 0, wallet: 'Mpamba', category: 'Salary', timestamp: now - 3 * day },
-            { id: makeId(), type: 'transfer', desc: 'Agent cash-out', amt: 65000, fee: 1750, fromWallet: 'Mpamba', toWallet: 'Cash', wallet: 'Mpamba', category: 'Transfer', timestamp: now - 2 * day },
-            { id: makeId(), type: 'expense', desc: 'Chipuku groceries', amt: 39500, fee: 0, wallet: 'Cash', category: 'Groceries', timestamp: now - 2 * day },
-            { id: makeId(), type: 'expense', desc: 'Airtel monthly bundle', amt: 25000, fee: 0, wallet: 'Airtel Money', category: 'Airtime/Bundles', timestamp: now - 1 * day },
-            { id: makeId(), type: 'expense', desc: 'ESCOM prepaid token', amt: 31000, fee: 0, wallet: 'Mpamba', category: 'Utilities', timestamp: now - 9 * 3600000 }
-          ]
-        };
+      drawLayer(backColor,amp*0.75,0.024,-1.15,-4,1.3,-0.6);
+      drawLayer(frontColor,amp,0.032,1.45,0,0,1);
+
+      waveRaf=requestAnimationFrame(drawBalanceWater);
+    }
+
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden&&waveMode!=='off'&&!reducedMotion()&&!anyDialogOpen()&&!waveRaf){
+        lastWaveTime=0;
+        waveRaf=requestAnimationFrame(drawBalanceWater);
       }
+    });
 
-      function loadState() {
-        try {
-          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-          if (raw && raw.wallets && Array.isArray(raw.transactions)) return { ...createSampleState(), ...raw };
-        } catch {}
-        return createSampleState();
+    async function applyWaveMode(mode,requestSensor=false){
+      waveMode=WAVE_MODES.includes(mode)?mode:'drift';
+      document.getElementById('waveSelect').value=waveMode;
+      safeSet(STORAGE_KEYS.waves,waveMode);
+      const status=document.getElementById('waveStatus');
+      cancelAnimationFrame(waveRaf);waveRaf=0;
+      syncBalanceWaterLevel();
+      if(waveMode==='off'){
+        stopOrientationListener();
+        balanceWaterCanvas.classList.add('off');
+        status.textContent='Off';
+        return;
       }
-
-      let state = loadState();
-
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
-        catch { showToast('Storage full or restricted — changes kept in memory'); return false; }
+      if(reducedMotion()){
+        balanceWaterCanvas.classList.remove('off');
+        resizeBalanceWaterCanvas();
+        drawBalanceWater(performance.now());
+        status.textContent='Static level (reduced motion enabled)';
+        return;
       }
-
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      resizeBalanceWaterCanvas();
+      balanceWaterCanvas.classList.remove('off');
+      if(waveMode==='tilt'&&requestSensor){
+        const r=await enableTiltSensor();
+        if(!r.ok){
+          waveMode='drift';
+          document.getElementById('waveSelect').value='drift';
+          safeSet(STORAGE_KEYS.waves,'drift');
+          status.textContent=r.reason;
+          showToast(r.reason);
+        }else{
+          status.textContent=r.reason;
+        }
+      }else if(waveMode==='tilt'){
+        orientationHandler=handleOrientation;
+        window.addEventListener('deviceorientation',orientationHandler,{passive:true});
+        status.textContent='Device tilt enabled';
+      }else{
+        stopOrientationListener();
+        targetTiltX=0;targetTiltY=0;
+        status.textContent='Gentle drift (non-sensor fallback)';
       }
+      waveRaf=requestAnimationFrame(drawBalanceWater);
+    }
 
-      // Optional Web Audio water-drop synth (off by default)
-      function playDrop(freq = 520) {
-        if (!state.soundEnabled) return;
-        try {
-          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq * 0.72, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.09);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.24);
-        } catch {}
+    function adjustWallet(wallet,delta){
+      const name=WALLETS.includes(wallet)?wallet:'Cash';
+      walletBalances[name]=Number(walletBalances[name]||0)+Number(delta||0);
+    }
+    function showToast(message,action=null){
+      const toast=document.getElementById('toast'),actionButton=document.getElementById('toastAction');
+      document.getElementById('toastMessage').textContent=message;
+      toastAction=action;
+      actionButton.hidden=!action;
+      actionButton.textContent=action?'Undo':'';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>{toast.classList.remove('show');toastAction=null},action?5000:2200);
+    }
+    function renderWallets(){
+      const grid=document.getElementById('walletGrid');let total=0;
+      grid.innerHTML=WALLETS.map(name=>{
+        const balance=Number(walletBalances[name]||0);total+=balance;
+        const mark=name==='Cash'?'C':name==='Airtel Money'?'A':'M';
+        return `<div class="wallet${balance<0?' wallet-negative':''}"><div class="wallet-name"><span class="wallet-dot" aria-hidden="true">${mark}</span>${escapeHTML(name)}</div><strong>${formatMK(balance)}</strong>${balance<0?'<span class="balance-warning">Below zero</span>':''}<button class="wallet-edit" type="button" data-edit-wallet="${escapeHTML(name)}" aria-label="Set balance for ${escapeHTML(name)}">Set balance</button></div>`;
+      }).join('');
+      document.getElementById('totalBalance').textContent=formatMK(total);
+      document.getElementById('balanceTrend').textContent=`Across ${WALLETS.filter(n=>Number(walletBalances[n]||0)>0).length} active wallets`;
+      syncBalanceWaterLevel();
+    }
+    function selectedDateRange(){return {from:document.getElementById('dateFrom').value,to:document.getElementById('dateTo').value}}
+    function dateKey(timestamp){
+      const date=new Date(timestamp);
+      if(!Number.isFinite(date.getTime()))return '';
+      return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    }
+    function matchesDateRange(tx,range){
+      if(!range.from&&!range.to)return true;
+      const timestamp=Number(tx.timestamp);
+      if(!Number.isFinite(timestamp))return false;
+      const day=dateKey(timestamp);
+      return (!range.from||day>=range.from)&&(!range.to||day<=range.to);
+    }
+    function invalidDateRange(range){return Boolean(range.from&&range.to&&range.from>range.to)}
+    function renderSummary(){
+      const range=selectedDateRange(),custom=Boolean(range.from||range.to);
+      const now=new Date(),monthStart=new Date(now.getFullYear(),now.getMonth(),1);
+      const effectiveRange=custom?range:{from:dateKey(monthStart.getTime()),to:''};
+      const valid=!invalidDateRange(range);
+      const periodIncome=valid?income.reduce((sum,tx)=>sum+(matchesDateRange(tx,effectiveRange)?Number(tx.amt||0):0),0):0;
+      const periodExpense=valid?expenses.reduce((sum,tx)=>sum+(matchesDateRange(tx,effectiveRange)?Number(tx.amt||0):0),0):0;
+      document.getElementById('monthIncome').textContent=formatMK(periodIncome);
+      document.getElementById('monthExpense').textContent=formatMK(periodExpense);
+      document.getElementById('incomePeriodLabel').textContent=custom?'Income in range':'This month in';
+      document.getElementById('expensePeriodLabel').textContent=custom?'Expenses in range':'This month out';
+    }
+    function deleteTransaction(id,type){
+      const records=type==='income'?income:expenses;
+      const index=records.findIndex(tx=>normalizeId(tx.id)===normalizeId(id));
+      if(index<0)return;
+      const [tx]=records.splice(index,1),wallet=tx.wallet||'Cash',amount=Number(tx.amt||0);
+      adjustWallet(wallet,type==='income'?-amount:amount);
+      persistState();render();
+      showToast('Transaction removed',()=>{
+        const current=type==='income'?income:expenses;
+        if(current.some(item=>normalizeId(item.id)===normalizeId(tx.id)))return;
+        current.splice(Math.min(index,current.length),0,tx);
+        adjustWallet(wallet,type==='income'?amount:-amount);
+        persistState();render();
+        showToast('Transaction restored');
+      });
+    }
+    function renderActivity(){
+      const type=document.getElementById('typeFilter').value,wallet=document.getElementById('walletFilter').value;
+      const range=selectedDateRange();
+      const combined=[...expenses.map(tx=>({...tx,type:'expense'})),...income.map(tx=>({...tx,type:'income'}))].sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0));
+      const list=document.getElementById('txList');
+      if(invalidDateRange(range)){list.innerHTML='<div class="empty">Start date must be on or before end date.</div>';return}
+      const filtered=combined.filter(tx=>(type==='all'||tx.type===type)&&(wallet==='all'||tx.wallet===wallet)&&matchesDateRange(tx,range));
+      if(!filtered.length){list.innerHTML='<div class="empty">No transactions match this view.</div>';return}
+      list.innerHTML=filtered.slice(0,100).map(tx=>{
+        const date=tx.timestamp?new Date(tx.timestamp).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Today';
+        const sign=tx.type==='income'?'+':'-';
+        const safeId=escapeHTML(normalizeId(tx.id));
+        return `<div class="tx ${tx.type}" data-id="${safeId}" data-type="${tx.type}"><div class="tx-icon" aria-hidden="true">${tx.type==='income'?'↓':'↑'}</div><div class="tx-main"><strong>${escapeHTML(tx.desc||'Transaction')}</strong><span>${escapeHTML(tx.wallet||'Cash')} · ${date}</span></div><div class="tx-amount ${tx.type}">${sign}${formatMK(tx.amt)}</div><button class="edit-btn" type="button" data-action="edit" aria-label="Edit ${escapeHTML(tx.desc||'transaction')}">✎</button><button class="delete-btn" type="button" data-action="delete" aria-label="Delete ${escapeHTML(tx.desc||'transaction')}">×</button></div>`;
+      }).join('');
+    }
+    function render(){renderWallets();renderSummary();renderActivity()}
+
+    function openEditTransaction(id,type){
+      const records=type==='income'?income:expenses;
+      const tx=records.find(item=>normalizeId(item.id)===normalizeId(id));
+      if(!tx)return;
+      editingTransaction={id:normalizeId(tx.id),type};
+      document.getElementById('editDesc').value=tx.desc||'';
+      document.getElementById('editAmount').value=Number(tx.amt||0);
+      document.getElementById('editAmount').step=Number(tx.amt||0)%100===0?'100':'1';
+      document.getElementById('editDate').value=dateKey(Number(tx.timestamp)||Date.now());
+      document.getElementById('editWallet').value=WALLETS.includes(tx.wallet)?tx.wallet:'Cash';
+      document.getElementById('editDialog').showModal();
+    }
+
+    async function saveEditedTransaction(event){
+      event.preventDefault();
+      if(!editingTransaction)return;
+      const {id,type}=editingTransaction;
+      const records=type==='income'?income:expenses;
+      const index=records.findIndex(tx=>normalizeId(tx.id)===id);
+      if(index<0){showToast('Transaction could not be found');return}
+      const oldTx=records[index];
+      const desc=document.getElementById('editDesc').value.trim();
+      const amount=Number(document.getElementById('editAmount').value);
+      const wallet=document.getElementById('editWallet').value;
+      const date=document.getElementById('editDate').value;
+      if(!desc||!Number.isFinite(amount)||amount<=0||!date){showToast('Enter a description, valid amount, and date');return}
+      if(amount%100!==0&&amount!==Number(oldTx.amt)){showToast('Enter an amount in multiples of MK 100');return}
+      const [year,month,day]=date.split('-').map(Number);
+      const oldDate=new Date(Number(oldTx.timestamp)||Date.now());
+      const timestamp=new Date(year,month-1,day,oldDate.getHours(),oldDate.getMinutes(),oldDate.getSeconds(),oldDate.getMilliseconds()).getTime();
+      if(!Number.isFinite(timestamp)){showToast('Enter a valid date');return}
+      const oldWallet=WALLETS.includes(oldTx.wallet)?oldTx.wallet:'Cash';
+      const oldImpact=(type==='income'?1:-1)*Number(oldTx.amt||0);
+      const newImpact=(type==='income'?1:-1)*amount;
+      const projected={...walletBalances};
+      projected[oldWallet]=Number(projected[oldWallet]||0)-oldImpact;
+      projected[wallet]=Number(projected[wallet]||0)+newImpact;
+      const willOverdraw=WALLETS.some(name=>projected[name]<0&&projected[name]<Number(walletBalances[name]||0));
+      if(willOverdraw&&!(await confirmModal('This change will leave a wallet below zero. Save it anyway?')))return;
+      records[index]={...oldTx,desc,amt:amount,wallet,timestamp};
+      if(oldWallet===wallet)walletBalances[wallet]=Number(walletBalances[wallet]||0)-oldImpact+newImpact;
+      else{
+        walletBalances[oldWallet]=Number(walletBalances[oldWallet]||0)-oldImpact;
+        walletBalances[wallet]=Number(walletBalances[wallet]||0)+newImpact;
       }
+      persistState();editingTransaction=null;document.getElementById('editDialog').close();render();showToast('Transaction updated');
+    }
 
-      // Accessible <dialog> confirmation
-      function confirmAction({ title, message, okLabel = 'Confirm', danger = true }) {
-        const dlg = document.getElementById('confirmDialog');
-        document.getElementById('confirmTitle').textContent = title;
-        document.getElementById('confirmMessage').textContent = message;
-        const ok = document.getElementById('confirmOk');
-        ok.textContent = okLabel;
-        ok.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
-        return new Promise((resolve) => {
-          let done = false;
-          const finish = (v) => { if (!done) { done = true; dlg.removeEventListener('close', onClose); resolve(v); } };
-          const onClose = () => finish(dlg.returnValue === 'ok');
-          ok.onclick = (e) => { e.preventDefault(); dlg.returnValue = 'ok'; dlg.close('ok'); finish(true); };
-          document.getElementById('confirmCancel').onclick = () => { dlg.returnValue = 'cancel'; dlg.close('cancel'); finish(false); };
-          dlg.addEventListener('close', onClose, { once: true });
-          dlg.showModal();
-        });
+    function createBackup(){return {schemaVersion:1,exportedAt:new Date().toISOString(),walletBalances,expenses,income}}
+    function isValidBackup(data){
+      if(!data||typeof data!=='object'||data.schemaVersion!==1||!data.walletBalances||typeof data.walletBalances!=='object'||Array.isArray(data.walletBalances)||!Array.isArray(data.expenses)||!Array.isArray(data.income))return false;
+      if(!WALLETS.every(name=>Object.prototype.hasOwnProperty.call(data.walletBalances,name)&&typeof data.walletBalances[name]==='number'&&Number.isFinite(data.walletBalances[name])))return false;
+      if(Object.keys(data.walletBalances).some(name=>!WALLETS.includes(name)))return false;
+      return [...data.expenses,...data.income].every(tx=>
+        tx&&typeof tx==='object'&&!Array.isArray(tx)&&(typeof tx.id==='string'||typeof tx.id==='number')&&
+        typeof tx.desc==='string'&&typeof tx.amt==='number'&&Number.isFinite(tx.amt)&&tx.amt>0&&
+        WALLETS.includes(tx.wallet)&&
+        (tx.timestamp===undefined||(typeof tx.timestamp==='number'&&Number.isFinite(new Date(tx.timestamp).getTime())))
+      );
+    }
+    function downloadBackup(){
+      const blob=new Blob([JSON.stringify(createBackup(),null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.href=url;link.download=`kwacha-cuban-backup-${dateKey(Date.now())}.json`;
+      document.body.appendChild(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      showToast('Backup downloaded');
+    }
+    async function restoreBackup(file){
+      if(file.size>10*1024*1024){showToast('Backup file is too large');return}
+      let data;
+      try{data=JSON.parse(await file.text())}catch{showToast('This file is not valid JSON');return}
+      if(!isValidBackup(data)){showToast('Backup format is not supported or contains invalid data');return}
+      if(!(await confirmModal('Restore this backup? Current balances and transaction history will be replaced.')))return;
+      const prevW=safeGet(STORAGE_KEYS.wallets,null),prevE=safeGet(STORAGE_KEYS.expenses,null),prevI=safeGet(STORAGE_KEYS.income,null);
+      if(!safeSet(STORAGE_KEYS.wallets,JSON.stringify(data.walletBalances))||!safeSet(STORAGE_KEYS.expenses,JSON.stringify(data.expenses))||!safeSet(STORAGE_KEYS.income,JSON.stringify(data.income))){
+        if(prevW!==null)safeSet(STORAGE_KEYS.wallets,prevW);
+        if(prevE!==null)safeSet(STORAGE_KEYS.expenses,prevE);
+        if(prevI!==null)safeSet(STORAGE_KEYS.income,prevI);
+        showToast('Restore failed: browser storage is unavailable');return;
       }
-
-      // =======================================================================
-      // Live Water Physics, Gravity & Device Senses (Canvas 2D)
-      // =======================================================================
-      const waterEngine = (() => {
-        const bgCanvas = document.getElementById('waterBgCanvas');
-        const bgCtx = bgCanvas.getContext('2d');
-        const heroCanvas = document.getElementById('heroWaterCanvas');
-        const heroCtx = heroCanvas.getContext('2d');
-
-        const ripples = [];
-        const coinCanvases = new Map();
-        const coinPhysics = {
-          'Cash': { angle: 0, vAngle: 0.01, bob: 0, vBob: 0 },
-          'Airtel Money': { angle: 1.4, vAngle: -0.01, bob: 0.6, vBob: 0 },
-          'Mpamba': { angle: 2.8, vAngle: 0.012, bob: 1.2, vBob: 0 }
-        };
-
-        const gravity = { x: 0, y: 1, targetX: 0, targetY: 1, calX: 0, calY: 0 };
-        let sensorSource = 'Fallback tilt';
-        let hasDeviceSensor = false;
-        let ambientBoost = 1;
-        let lastFrameTime = 0;
-        let currentLevel = 0.25;
-        let targetLevel = 0.25;
-        const BALANCE_WATER_CAP_MK = 500000;
-
-        const intensityFactor = () => ({ off: 0, subtle: 0.45, medium: 1, vivid: 1.65 }[state.water] ?? 1);
-
-        function computeBalanceLevel(totalBalance) {
-          const total = Number(totalBalance || 0);
-          if (total <= 0) return 0.1;
-          const ratio = Math.min(1, Math.sqrt(total / BALANCE_WATER_CAP_MK));
-          return Math.max(0.16, Math.min(0.86, 0.16 + ratio * 0.7));
+      walletBalances=data.walletBalances;expenses=data.expenses;income=data.income;render();showToast('Backup restored');
+    }
+    async function checkForUpdates(){
+      const button=document.getElementById('checkUpdatesBtn'),status=document.getElementById('updateStatus');
+      if(!('serviceWorker'in navigator)){status.textContent='App updates are unavailable in this browser.';return}
+      button.disabled=true;status.textContent='Checking for updates…';
+      try{
+        serviceWorkerRegistration=serviceWorkerRegistration||await navigator.serviceWorker.getRegistration('./')||await navigator.serviceWorker.register('./sw.js');
+        await serviceWorkerRegistration.update();
+        if(serviceWorkerRegistration.waiting){
+          pendingWorker=serviceWorkerRegistration.waiting;
+          document.getElementById('updateBanner').hidden=false;
+          status.textContent='Update ready. Click Reload in the banner.';
+        }else if(serviceWorkerRegistration.installing){
+          status.textContent='A new version is being installed…';
+        }else{
+          status.textContent='You’re using the latest available version.';
         }
+      }catch{
+        status.textContent=navigator.onLine?'Could not check for updates.':'You are offline.';
+      }finally{button.disabled=false}
+    }
+    function setTransactionType(type){
+      transactionType=type;
+      document.getElementById('expenseTab').classList.toggle('active',type==='expense');
+      document.getElementById('incomeTab').classList.toggle('active',type==='income');
+      document.getElementById('txDesc').placeholder=type==='income'?'e.g. Salary':'e.g. Groceries';
+    }
+    function exportCSV(){
+      const combined=[...expenses.map(tx=>({...tx,type:'Expense'})),...income.map(tx=>({...tx,type:'Income'}))].sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0));
+      if(!combined.length){showToast('Nothing to export');return}
+      const rows=['Description,Type,Wallet,Amount (MK),Date',...combined.map(tx=>[`"${String(tx.desc||'').replace(/"/g,'""')}"`,tx.type,`"${String(tx.wallet||'Cash').replace(/"/g,'""')}"`,Number(tx.amt||0),tx.timestamp?dateKey(tx.timestamp):''].join(','))];
+      const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
+      link.href=url;link.download=`kwacha-cuban-${dateKey(Date.now())}.csv`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);showToast('CSV exported');
+    }
 
-        function setBalanceLevel(totalBalance) {
-          targetLevel = computeBalanceLevel(totalBalance);
+    // Event wiring
+    document.getElementById('expenseTab').addEventListener('click',()=>setTransactionType('expense'));
+    document.getElementById('incomeTab').addEventListener('click',()=>setTransactionType('income'));
+    document.getElementById('settingsBtn').addEventListener('click',()=>{cancelAnimationFrame(waveRaf);waveRaf=0;document.getElementById('settingsDialog').showModal()});
+    document.getElementById('closeSettings').addEventListener('click',()=>document.getElementById('settingsDialog').close());
+    document.getElementById('themeSelect').addEventListener('change',e=>applyTheme(e.target.value));
+    document.getElementById('paletteSelect').addEventListener('change',e=>applyPalette(e.target.value));
+    document.getElementById('waveSelect').addEventListener('change',e=>applyWaveMode(e.target.value,true));
+    document.getElementById('projectWebsite').href=SITE_URL;
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(preferredTheme()==='system')applyTheme('system')});
+    window.addEventListener('resize',()=>{resizeBalanceWaterCanvas();if(waveMode!=='off'&&reducedMotion())drawBalanceWater(performance.now());});
+    document.getElementById('exportBtn').addEventListener('click',exportCSV);
+    document.getElementById('backupBtn').addEventListener('click',downloadBackup);
+    document.getElementById('restoreBtn').addEventListener('click',()=>document.getElementById('restoreFile').click());
+    document.getElementById('restoreFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{await restoreBackup(file)}finally{e.target.value=''}});
+    ['typeFilter','walletFilter','dateFrom','dateTo'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{renderSummary();renderActivity()}));
+    document.getElementById('clearDates').addEventListener('click',()=>{document.getElementById('dateFrom').value='';document.getElementById('dateTo').value='';renderSummary();renderActivity()});
+    document.getElementById('txList').addEventListener('click',e=>{
+      const btn=e.target.closest('button[data-action]');
+      const row=e.target.closest('.tx[data-id]');
+      if(!btn||!row)return;
+      if(btn.dataset.action==='edit')openEditTransaction(row.dataset.id,row.dataset.type);
+      if(btn.dataset.action==='delete')deleteTransaction(row.dataset.id,row.dataset.type);
+    });
+    document.getElementById('walletGrid').addEventListener('click',e=>{
+      const btn=e.target.closest('[data-edit-wallet]');
+      if(!btn)return;
+      document.getElementById('balanceWallet').value=btn.dataset.editWallet;
+      document.getElementById('balanceAmount').value=Number(walletBalances[btn.dataset.editWallet]||0);
+      document.getElementById('balanceDialog').showModal();
+    });
+    document.getElementById('cancelBalance').addEventListener('click',()=>document.getElementById('balanceDialog').close());
+    document.getElementById('balanceWallet').addEventListener('change',e=>{document.getElementById('balanceAmount').value=Number(walletBalances[e.target.value]||0)});
+    document.getElementById('balanceForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const wallet=document.getElementById('balanceWallet').value,amount=Number(document.getElementById('balanceAmount').value);
+      if(!Number.isFinite(amount)||amount<0||amount%100!==0){showToast('Enter a balance in multiples of MK 100');return}
+      walletBalances[wallet]=amount;persistState();document.getElementById('balanceDialog').close();renderWallets();showToast('Wallet balance saved');
+    });
+    document.getElementById('editForm').addEventListener('submit',saveEditedTransaction);
+    document.getElementById('cancelEdit').addEventListener('click',()=>{editingTransaction=null;document.getElementById('editDialog').close()});
+    ['settingsDialog','balanceDialog','editDialog','confirmDialog'].forEach(id=>document.getElementById(id).addEventListener('close',()=>{if(id==='editDialog')editingTransaction=null;if(!anyDialogOpen()&&waveMode!=='off'&&!reducedMotion()&&!waveRaf){lastWaveTime=0;waveRaf=requestAnimationFrame(drawBalanceWater)}}));
+    document.getElementById('toastAction').addEventListener('click',()=>{const fn=toastAction;toastAction=null;if(fn)fn()});
+    document.getElementById('reloadUpdateBtn').addEventListener('click',()=>{
+      if(!pendingWorker||!('serviceWorker'in navigator)){window.location.reload();return;}
+      let reloaded=false;
+      const doReload=()=>{if(reloaded)return;reloaded=true;window.location.reload();};
+      navigator.serviceWorker.addEventListener('controllerchange',doReload,{once:true});
+      pendingWorker.postMessage({type:'SKIP_WAITING'});
+      setTimeout(doReload,1200);
+    });
+    document.getElementById('txForm').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const desc=document.getElementById('txDesc').value.trim(),amount=Number(document.getElementById('txAmt').value),wallet=document.getElementById('txWallet').value;
+      if(!desc||!Number.isFinite(amount)||amount<=0){showToast('Enter a description and valid amount');return}
+      if(amount%100!==0){showToast('Enter an amount in multiples of MK 100');return}
+      if(transactionType==='expense'&&amount>Number(walletBalances[wallet]||0)){
+        const balance=Number(walletBalances[wallet]||0);
+        if(!(await confirmModal(`This expense exceeds the ${wallet} balance by ${formatMK(amount-balance)} and will leave it at ${formatMK(balance-amount)}. Add it anyway?`)))return;
+      }
+      const tx={id:makeId(),desc,amt:amount,wallet,timestamp:Date.now()};
+      if(transactionType==='income'){income.unshift(tx);adjustWallet(wallet,amount);showToast('Income added')}
+      else{expenses.unshift(tx);adjustWallet(wallet,-amount);showToast('Expense added')}
+      persistState();e.target.reset();setTransactionType(transactionType);render();
+    });
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').hidden=false});
+    document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').hidden=true});
+    document.getElementById('checkUpdatesBtn').addEventListener('click',checkForUpdates);
+    document.getElementById('appVersion').textContent=APP_VERSION;
+
+
+    // Compositor-friendly WAAPI disclosure animations for <details> (no height layout thrash)
+    function animateDetails(details, panelSelector){
+      const summary=details.querySelector('summary');
+      const panel=details.querySelector(panelSelector);
+      if(!summary||!panel)return;
+      let anim=null;
+      summary.addEventListener('click',e=>{
+        if(reducedMotion())return;
+        e.preventDefault();
+        if(anim){anim.cancel();anim=null}
+        const isOpen=details.hasAttribute('open');
+        if(!isOpen){
+          details.setAttribute('open','');
+          anim=panel.animate([
+            {clipPath:'inset(0 0 100% 0)',opacity:0,transform:'translate3d(0,-6px,0)'},
+            {clipPath:'inset(0 0 0% 0)',opacity:1,transform:'translate3d(0,0,0)'}
+          ],{duration:220,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
+          const finish=()=>{panel.style.clipPath='';anim=null};
+          anim.onfinish=finish;
+          anim.oncancel=finish;
+        }else{
+          anim=panel.animate([
+            {clipPath:'inset(0 0 0% 0)',opacity:1,transform:'translate3d(0,0,0)'},
+            {clipPath:'inset(0 0 100% 0)',opacity:0,transform:'translate3d(0,-6px,0)'}
+          ],{duration:170,easing:'cubic-bezier(0.4, 0, 0.2, 1)'});
+          const finish=()=>{details.removeAttribute('open');panel.style.clipPath='';anim=null};
+          anim.onfinish=finish;
+          anim.oncancel=finish;
         }
+      });
+    }
+    document.querySelectorAll('details.wallets').forEach(d=>animateDetails(d,'.wallet-grid'));
+    document.querySelectorAll('details.settings-group').forEach(d=>animateDetails(d,'.settings-panel'));
 
-        function resizeCanvases() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          bgCanvas.width = Math.floor(window.innerWidth * dpr);
-          bgCanvas.height = Math.floor(window.innerHeight * dpr);
-          bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    applyPalette();applyTheme(preferredTheme());applyWaveMode(waveMode,false);render();
 
-          const hRect = heroCanvas.parentElement.getBoundingClientRect();
-          heroCanvas.width = Math.max(1, Math.floor(hRect.width * dpr));
-          heroCanvas.height = Math.max(1, Math.floor(hRect.height * dpr));
-          heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        function spawnRipple(x, y, strength = 1) {
-          if (state.water === 'off') return;
-          ripples.push({ x, y, r: 4, maxR: 120 * strength, alpha: 0.55 * Math.min(1.2, strength), strength });
-          if (ripples.length > 28) ripples.shift();
-          playDrop(460 + Math.min(320, strength * 140));
-        }
-
-        function registerCoinCanvas(wallet, canvas) {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.floor(78 * dpr);
-          canvas.height = Math.floor(78 * dpr);
-          const ctx = canvas.getContext('2d');
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          coinCanvases.set(wallet, ctx);
-        }
-
-        function setFallbackFromPointer(clientX, clientY) {
-          if (!state.sensorsEnabled || hasDeviceSensor) return;
-          const nx = (clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-          const ny = (clientY / Math.max(1, window.innerHeight)) * 2 - 1;
-          gravity.targetX = nx * 0.65;
-          gravity.targetY = 0.85 + ny * 0.25;
-          sensorSource = 'Pointer tilt';
-        }
-
-        async function requestMotionPermission() {
-          if (!state.sensorsEnabled) {
-            showToast('Enable sensor tilt gravity first');
-            return;
-          }
-          try {
-            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-              const res = await DeviceOrientationEvent.requestPermission();
-              if (res !== 'granted') {
-                showToast('Motion permission denied — using pointer fallback');
-                return;
-              }
+    if('serviceWorker'in navigator){
+      navigator.serviceWorker.register('./sw.js').then(reg=>{
+        serviceWorkerRegistration=reg;
+        if(reg.waiting){pendingWorker=reg.waiting;document.getElementById('updateBanner').hidden=false}
+        reg.addEventListener('updatefound',()=>{
+          const nw=reg.installing;
+          if(!nw)return;
+          nw.addEventListener('statechange',()=>{
+            if(nw.state==='installed'&&navigator.serviceWorker.controller){
+              pendingWorker=nw;
+              document.getElementById('updateBanner').hidden=false;
             }
-            window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-            window.addEventListener('devicemotion', handleMotion, { passive: true });
-            showToast('Device motion sensors active');
-          } catch {
-            showToast('Motion sensors unavailable — using fallback');
-          }
-        }
-
-        function handleOrientation(e) {
-          if (!state.sensorsEnabled) return;
-          if (e.gamma === null && e.beta === null) return;
-          hasDeviceSensor = true;
-          const gx = Math.max(-1, Math.min(1, (e.gamma || 0) / 45));
-          const gy = Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 45));
-          gravity.targetX = gx - gravity.calX;
-          gravity.targetY = 0.7 + gy * 0.45 - gravity.calY;
-          sensorSource = 'Gyro tilt';
-        }
-
-        function handleMotion(e) {
-          if (!state.sensorsEnabled || !e.accelerationIncludingGravity) return;
-          const ax = e.accelerationIncludingGravity.x || 0;
-          const ay = e.accelerationIncludingGravity.y || 0;
-          const mag = Math.hypot(ax, ay);
-          if (mag > 14.5 && Math.random() < 0.25) {
-            spawnRipple(Math.random() * window.innerWidth, Math.random() * window.innerHeight, 0.9);
-          }
-        }
-
-        function calibrate() {
-          gravity.calX = gravity.targetX;
-          gravity.calY = gravity.targetY - 0.7;
-          showToast('Gravity calibrated to current orientation');
-        }
-
-        // Optional AmbientLightSensor (camera-free)
-        if ('AmbientLightSensor' in window) {
-          try {
-            const als = new window.AmbientLightSensor();
-            als.addEventListener('reading', () => {
-              ambientBoost = Math.max(0.7, Math.min(1.45, 0.75 + (als.illuminance || 120) / 400));
-            });
-            als.start();
-          } catch {}
-        }
-
-        // Auto-attach listeners if non-iOS sensors already emit
-        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
-          window.addEventListener('deviceorientation', handleOrientation, { passive: true });
-          window.addEventListener('devicemotion', handleMotion, { passive: true });
-        }
-
-        window.addEventListener('pointermove', (e) => {
-          setFallbackFromPointer(e.clientX, e.clientY);
-          if (Math.random() < 0.08) spawnRipple(e.clientX, e.clientY, 0.45);
-        }, { passive: true });
-        window.addEventListener('pointerdown', (e) => spawnRipple(e.clientX, e.clientY, 0.95), { passive: true });
-        window.addEventListener('keydown', (e) => {
-          if (!state.sensorsEnabled || hasDeviceSensor) return;
-          if (e.key === 'ArrowLeft') gravity.targetX = Math.max(-1, gravity.targetX - 0.22);
-          if (e.key === 'ArrowRight') gravity.targetX = Math.min(1, gravity.targetX + 0.22);
-        });
-        window.addEventListener('resize', resizeCanvases, { passive: true });
-
-        function drawFrame(now) {
-          const dt = Math.min(0.05, (now - lastFrameTime) / 1000 || 0.016);
-          lastFrameTime = now;
-
-          // Battery/thermal-aware gentle pacing
-          const factor = intensityFactor();
-          gravity.x += (gravity.targetX - gravity.x) * Math.min(1, dt * 6);
-          gravity.y += (gravity.targetY - gravity.y) * Math.min(1, dt * 6);
-
-          document.getElementById('senseSourceText').textContent = state.sensorsEnabled ? sensorSource : 'Sensors off';
-          document.getElementById('sensorReadout').textContent = `gx: ${gravity.x.toFixed(2)} · gy: ${gravity.y.toFixed(2)}`;
-
-          const cs = getComputedStyle(document.documentElement);
-          const accent = cs.getPropertyValue('--accent').trim();
-          const foam = cs.getPropertyValue('--water-foam').trim();
-
-          // 1. Background shallow waves & ripples
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          bgCtx.clearRect(0, 0, w, h);
-          if (factor > 0) {
-            const baseY = h * 0.78 + gravity.y * 28;
-            const tiltOffset = gravity.x * 65;
-            for (let layer = 0; layer < 2; layer++) {
-              bgCtx.beginPath();
-              const amp = (12 + layer * 8) * factor * ambientBoost;
-              const freq = 0.0065 + layer * 0.0025;
-              const speed = now * (0.0012 + layer * 0.0005);
-              for (let x = 0; x <= w + 24; x += 24) {
-                const slope = ((x / Math.max(1, w)) - 0.5) * tiltOffset;
-                const y = baseY + layer * 36 + slope + Math.sin(x * freq + speed) * amp;
-                if (x === 0) bgCtx.moveTo(x, y);
-                else bgCtx.lineTo(x, y);
-              }
-              bgCtx.lineTo(w, h);
-              bgCtx.lineTo(0, h);
-              bgCtx.closePath();
-              bgCtx.fillStyle = layer === 0 ? `${accent}1c` : `${accent}12`;
-              bgCtx.fill();
-            }
-
-            for (let i = ripples.length - 1; i >= 0; i--) {
-              const rp = ripples[i];
-              rp.r += 75 * dt * factor;
-              rp.alpha -= 0.55 * dt;
-              if (rp.alpha <= 0 || rp.r >= rp.maxR) {
-                ripples.splice(i, 1);
-                continue;
-              }
-              bgCtx.beginPath();
-              bgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-              bgCtx.strokeStyle = foam;
-              bgCtx.globalAlpha = Math.max(0, rp.alpha);
-              bgCtx.lineWidth = 2;
-              bgCtx.stroke();
-              bgCtx.globalAlpha = 1;
-            }
-          }
-          // 2. Hero surface wave (steady card size; water level rises/drops with total balance)
-          const hw = heroCanvas.clientWidth || 300;
-          const hh = heroCanvas.clientHeight || 124;
-          heroCtx.clearRect(0, 0, hw, hh);
-          currentLevel += (targetLevel - currentLevel) * Math.min(1, dt * 4.5);
-          if (factor > 0) {
-            heroCtx.beginPath();
-            const surfBase = hh * (1 - currentLevel) + (state.sensorsEnabled ? gravity.y * 4 : 0);
-            for (let x = 0; x <= hw + 12; x += 12) {
-              const slope = ((x / Math.max(1, hw)) - 0.5) * (state.sensorsEnabled ? gravity.x * 16 : 0);
-              const y = surfBase + slope + Math.sin(x * 0.03 + now * 0.0028) * 5 * factor;
-              if (x === 0) heroCtx.moveTo(x, y);
-              else heroCtx.lineTo(x, y);
-            }
-            heroCtx.lineTo(hw, hh);
-            heroCtx.lineTo(0, hh);
-            heroCtx.closePath();
-            heroCtx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-            heroCtx.fill();
-          }
-
-          // 3. Floating wallet coins following gravity
-          coinCanvases.forEach((ctx, wallet) => {
-            const p = coinPhysics[wallet];
-            ctx.clearRect(0, 0, 78, 78);
-            const targetAngle = gravity.x * 0.36;
-            p.vAngle += (targetAngle - p.angle) * 0.08;
-            p.vAngle *= 0.86;
-            p.angle += p.vAngle;
-            p.bob = Math.sin(now * 0.0025 + p.angle * 3) * 4 * factor;
-
-            ctx.save();
-            ctx.translate(39 + gravity.x * 6 * factor, 39 + p.bob);
-            ctx.rotate(p.angle);
-            ctx.beginPath();
-            ctx.arc(0, 0, 24, 0, Math.PI * 2);
-            ctx.fillStyle = '#e0b463';
-            ctx.fill();
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#fff3d1';
-            ctx.stroke();
-            ctx.fillStyle = '#1f2c38';
-            ctx.font = '700 18px Georgia, serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(wallet[0], 0, 1);
-            ctx.restore();
           });
-
-          requestAnimationFrame(drawFrame);
-        }
-
-        resizeCanvases();
-        requestAnimationFrame(drawFrame);
-
-        return { spawnRipple, registerCoinCanvas, requestMotionPermission, calibrate, setBalanceLevel };
-      })();
-
-      // =======================================================================
-      // Wallet & Ledger State Logic
-      // =======================================================================
-      function applyImpact(tx, sign) {
-        if (tx.type === 'income') state.wallets[tx.wallet] = Number(state.wallets[tx.wallet] || 0) + sign * tx.amt;
-        else if (tx.type === 'expense') state.wallets[tx.wallet] = Number(state.wallets[tx.wallet] || 0) - sign * tx.amt;
-        else if (tx.type === 'transfer') {
-          state.wallets[tx.fromWallet] = Number(state.wallets[tx.fromWallet] || 0) - sign * (tx.amt + Number(tx.fee || 0));
-          state.wallets[tx.toWallet] = Number(state.wallets[tx.toWallet] || 0) + sign * tx.amt;
-        }
-      }
-
-      function applyAppearance() {
-        const theme = PALETTES.includes(state.palette) ? state.palette : 'charcoal';
-        const pref = ['system', 'light', 'dark'].includes(state.theme) ? state.theme : 'system';
-        const effective = pref === 'system'
-          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : pref;
-        const water = WATER_LEVELS.includes(state.water) ? state.water : 'medium';
-
-        document.documentElement.setAttribute('data-theme', effective);
-        document.documentElement.setAttribute('data-palette', theme);
-        document.documentElement.setAttribute('data-water', water);
-
-        document.getElementById('themeSelect').value = pref;
-        document.getElementById('paletteSelect').value = theme;
-        document.getElementById('waterIntensitySelect').value = water;
-
-        const sBtn = document.getElementById('sensorToggleBtn');
-        sBtn.textContent = state.sensorsEnabled ? 'Enabled' : 'Off';
-        sBtn.setAttribute('aria-pressed', String(state.sensorsEnabled));
-
-        const sndBtn = document.getElementById('soundToggleBtn');
-        sndBtn.textContent = state.soundEnabled ? 'On' : 'Off';
-        sndBtn.setAttribute('aria-pressed', String(state.soundEnabled));
-
-        const colors = {
-          charcoal: { light: '#eff1f3', dark: '#12171f' },
-          teal: { light: '#f3f6f5', dark: '#10191b' },
-          plum: { light: '#f6f2f6', dark: '#191520' }
-        };
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', colors[theme][effective]);
-      }
-
-      function populateCategories() {
-        const txCat = document.getElementById('txCategory');
-        const filterCat = document.getElementById('categoryFilter');
-        const editCat = document.getElementById('editCategory');
-        txCat.innerHTML = CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join('');
-        editCat.innerHTML = CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join('');
-        filterCat.innerHTML = '<option value="all">All categories</option>' + CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join('');
-      }
-
-      function setComposeType(type) {
-        composeType = type;
-        document.getElementById('tabExpense').classList.toggle('active', type === 'expense');
-        document.getElementById('tabIncome').classList.toggle('active', type === 'income');
-        document.getElementById('tabTransfer').classList.toggle('active', type === 'transfer');
-        document.getElementById('standardFields').hidden = type === 'transfer';
-        document.getElementById('transferFields').hidden = type !== 'transfer';
-        document.getElementById('txDesc').placeholder = type === 'income'
-          ? 'e.g. Salary or payout'
-          : type === 'transfer' ? 'e.g. Agent cash-out' : 'e.g. Chipuku groceries';
-      }
-
-      function getDateRange() {
-        return { from: document.getElementById('dateFrom').value, to: document.getElementById('dateTo').value };
-      }
-
-      function matchesRange(tx, range) {
-        if (!range.from && !range.to) return true;
-        const key = toLocalDateKey(tx.timestamp);
-        if (!key) return false;
-        return (!range.from || key >= range.from) && (!range.to || key <= range.to);
-      }
-
-      function render() {
-        // Wallets
-        const grid = document.getElementById('walletGrid');
-        let total = 0;
-        let active = 0;
-        grid.innerHTML = WALLETS.map((w) => {
-          const bal = Number(state.wallets[w] || 0);
-          total += bal;
-          if (bal > 0) active += 1;
-          return `
-            <div class="wallet ${bal < 0 ? 'wallet-negative' : ''}">
-              <div>
-                <div class="wallet-name"><span class="wallet-dot" aria-hidden="true">${w[0]}</span>${w}</div>
-                <strong class="num">${formatMK(bal)}</strong>
-                ${bal < 0 ? '<div class="balance-warning">Below zero</div>' : ''}
-              </div>
-              <button class="link-btn" type="button" data-reconcile="${w}">Set / reconcile</button>
-              <canvas class="wallet-coin-canvas" data-wallet-coin="${w}" aria-hidden="true"></canvas>
-            </div>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('[data-wallet-coin]').forEach((c) => {
-          waterEngine.registerCoinCanvas(c.dataset.walletCoin, c);
         });
-
-        document.getElementById('totalBalance').textContent = formatMK(total);
-        document.getElementById('balanceTrend').textContent = `Across ${active} active wallets`;
-        waterEngine.setBalanceLevel(total);
-
-        // Summary
-        const range = getDateRange();
-        const custom = Boolean(range.from || range.to);
-        const now = new Date();
-        const effRange = custom ? range : { from: toLocalDateKey(new Date(now.getFullYear(), now.getMonth(), 1).getTime()), to: '' };
-        const invalidRange = Boolean(range.from && range.to && range.from > range.to);
-
-        let inc = 0, exp = 0, fees = 0;
-        if (!invalidRange) {
-          for (const tx of state.transactions) {
-            if (!matchesRange(tx, effRange)) continue;
-            if (tx.type === 'income') inc += Number(tx.amt || 0);
-            else if (tx.type === 'expense') exp += Number(tx.amt || 0);
-            else if (tx.type === 'transfer') fees += Number(tx.fee || 0);
-          }
-        }
-        document.getElementById('monthIncome').textContent = formatMK(inc);
-        document.getElementById('monthExpense').textContent = formatMK(exp);
-        document.getElementById('feesSummary').textContent = `Fees: ${formatMK(fees)}`;
-        document.getElementById('incomePeriodLabel').textContent = custom ? 'Income in range' : 'This month in';
-        document.getElementById('expensePeriodLabel').textContent = custom ? 'Expenses in range' : 'This month out';
-
-        // Activity
-        const q = document.getElementById('searchInput').value.trim().toLowerCase();
-        const tf = document.getElementById('typeFilter').value;
-        const cf = document.getElementById('categoryFilter').value;
-        const wf = document.getElementById('walletFilter').value;
-        const list = document.getElementById('txList');
-
-        if (invalidRange) {
-          list.innerHTML = '<div class="empty">Start date must be on or before end date.</div>';
-          return;
-        }
-
-        const filtered = [...state.transactions]
-          .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
-          .filter((tx) => {
-            if (tf !== 'all' && tx.type !== tf) return false;
-            if (cf !== 'all' && tx.category !== cf) return false;
-            if (wf !== 'all') {
-              const touches = tx.type === 'transfer' ? (tx.fromWallet === wf || tx.toWallet === wf) : tx.wallet === wf;
-              if (!touches) return false;
-            }
-            if (!matchesRange(tx, range)) return false;
-            if (q && !`${tx.desc} ${tx.category} ${tx.wallet || ''} ${tx.fromWallet || ''} ${tx.toWallet || ''}`.toLowerCase().includes(q)) return false;
-            return true;
-          });
-
-        if (!filtered.length) {
-          list.innerHTML = '<div class="empty">No transactions match this view.</div>';
-          return;
-        }
-
-        list.innerHTML = filtered.map((tx) => {
-          const ico = tx.type === 'income' ? '↓' : tx.type === 'transfer' ? '⇄' : '↑';
-          const sign = tx.type === 'income' ? '+' : tx.type === 'expense' ? '-' : '';
-          const route = tx.type === 'transfer' ? `${tx.fromWallet} → ${tx.toWallet}${tx.fee ? ` (fee ${formatMK(tx.fee)})` : ''}` : tx.wallet;
-          const dateLabel = new Date(Number(tx.timestamp || Date.now())).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-          return `
-            <div class="tx ${tx.type}">
-              <div class="tx-icon" aria-hidden="true">${ico}</div>
-              <div class="tx-main">
-                <strong>${esc(tx.desc)}</strong>
-                <div class="tx-meta"><span class="pill">${esc(tx.category || 'Other')}</span><span>${esc(route)} · ${dateLabel}</span></div>
-              </div>
-              <div class="tx-amount num">${sign}${formatMK(tx.amt)}</div>
-              <button class="icon-action edit" type="button" data-edit="${tx.id}" aria-label="Edit ${esc(tx.desc)}">✎</button>
-              <button class="icon-action delete" type="button" data-del="${tx.id}" aria-label="Delete ${esc(tx.desc)}">×</button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // Composer events
-      document.getElementById('tabExpense').addEventListener('click', () => setComposeType('expense'));
-      document.getElementById('tabIncome').addEventListener('click', () => setComposeType('income'));
-      document.getElementById('tabTransfer').addEventListener('click', () => setComposeType('transfer'));
-
-      document.getElementById('txForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const desc = document.getElementById('txDesc').value.trim();
-        const amt = Number(document.getElementById('txAmt').value);
-        if (!desc || !Number.isFinite(amt) || amt <= 0) return;
-
-        let tx;
-        if (composeType === 'transfer') {
-          const fromWallet = document.getElementById('txFromWallet').value;
-          const toWallet = document.getElementById('txToWallet').value;
-          const fee = Math.max(0, Number(document.getElementById('txFee').value || 0));
-          if (fromWallet === toWallet) { showToast('Choose two different wallets'); return; }
-          if ((state.wallets[fromWallet] || 0) < amt + fee) {
-            const ok = await confirmAction({ title: 'Overdraft warning', message: `${fromWallet} will go below zero. Record anyway?`, okLabel: 'Record' });
-            if (!ok) return;
-          }
-          tx = { id: makeId(), type: 'transfer', desc, amt, fee, fromWallet, toWallet, wallet: fromWallet, category: 'Transfer', timestamp: Date.now() };
-        } else {
-          const wallet = document.getElementById('txWallet').value;
-          const category = document.getElementById('txCategory').value;
-          if (composeType === 'expense' && (state.wallets[wallet] || 0) < amt) {
-            const ok = await confirmAction({ title: 'Overdraft warning', message: `Expense exceeds ${wallet} balance. Add anyway?`, okLabel: 'Add' });
-            if (!ok) return;
-          }
-          tx = { id: makeId(), type: composeType, desc, amt, fee: 0, wallet, category, timestamp: Date.now() };
-        }
-
-        state.transactions.unshift(tx);
-        applyImpact(tx, 1);
-        saveState();
-        e.target.reset();
-        document.getElementById('txFee').value = '0';
-        setComposeType(composeType);
-        render();
-        waterEngine.spawnRipple(window.innerWidth * 0.55, 220, 1.45);
-        showToast(composeType === 'transfer' ? 'Transfer recorded' : 'Transaction added');
-      });
-
-      // Wallet reconcile
-      document.getElementById('walletGrid').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-reconcile]');
-        if (!btn) return;
-        const w = btn.dataset.reconcile;
-        document.getElementById('balanceWallet').value = w;
-        document.getElementById('balanceAmount').value = Number(state.wallets[w] || 0);
-        document.getElementById('reconcileAudit').checked = true;
-        document.getElementById('balanceDialog').showModal();
-      });
-      document.getElementById('balanceWallet').addEventListener('change', (e) => {
-        document.getElementById('balanceAmount').value = Number(state.wallets[e.target.value] || 0);
-      });
-      document.getElementById('cancelBalance').addEventListener('click', () => document.getElementById('balanceDialog').close());
-      document.getElementById('balanceForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const w = document.getElementById('balanceWallet').value;
-        const target = Number(document.getElementById('balanceAmount').value);
-        const diff = target - Number(state.wallets[w] || 0);
-        if (document.getElementById('reconcileAudit').checked && diff !== 0) {
-          state.transactions.unshift({
-            id: makeId(), type: diff > 0 ? 'income' : 'expense',
-            desc: `Balance reconciliation (${w})`, amt: Math.abs(diff), fee: 0, wallet: w, category: 'Other', timestamp: Date.now()
-          });
-        }
-        state.wallets[w] = target;
-        saveState();
-        document.getElementById('balanceDialog').close();
-        render();
-        waterEngine.spawnRipple(window.innerWidth * 0.35, 360, 1.25);
-        showToast(`${w} balance saved`);
-      });
-
-      // Activity delegated edit/delete
-      document.getElementById('txList').addEventListener('click', async (e) => {
-        const delBtn = e.target.closest('[data-del]');
-        const editBtn = e.target.closest('[data-edit]');
-        if (delBtn) {
-          const idx = state.transactions.findIndex((t) => t.id === delBtn.dataset.del);
-          if (idx < 0) return;
-          const tx = state.transactions[idx];
-          const ok = await confirmAction({ title: 'Delete transaction?', message: `Remove “${tx.desc}” and reverse wallet balances?`, okLabel: 'Delete' });
-          if (!ok) return;
-          applyImpact(tx, -1);
-          state.transactions.splice(idx, 1);
-          saveState(); render(); showToast('Transaction removed');
-        } else if (editBtn) {
-          const tx = state.transactions.find((t) => t.id === editBtn.dataset.edit);
-          if (!tx) return;
-          editingId = tx.id;
-          document.getElementById('editDesc').value = tx.desc;
-          document.getElementById('editAmount').value = tx.amt;
-          document.getElementById('editCategory').value = tx.category || 'Other';
-          document.getElementById('editDate').value = toLocalDateKey(tx.timestamp);
-          const isXfer = tx.type === 'transfer';
-          document.getElementById('editStandardWrap').hidden = isXfer;
-          document.getElementById('editTransferWrap').hidden = !isXfer;
-          if (isXfer) {
-            document.getElementById('editFromWallet').value = tx.fromWallet;
-            document.getElementById('editToWallet').value = tx.toWallet;
-            document.getElementById('editFee').value = Number(tx.fee || 0);
-          } else {
-            document.getElementById('editWallet').value = tx.wallet;
-          }
-          document.getElementById('editDialog').showModal();
-        }
-      });
-      document.getElementById('cancelEdit').addEventListener('click', () => document.getElementById('editDialog').close());
-      document.getElementById('editForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const idx = state.transactions.findIndex((t) => t.id === editingId);
-        if (idx < 0) return;
-        const old = state.transactions[idx];
-        const [y, m, d] = document.getElementById('editDate').value.split('-').map(Number);
-        const prev = new Date(Number(old.timestamp || Date.now()));
-        const updated = {
-          ...old,
-          desc: document.getElementById('editDesc').value.trim(),
-          amt: Number(document.getElementById('editAmount').value),
-          category: document.getElementById('editCategory').value,
-          timestamp: new Date(y, m - 1, d, prev.getHours(), prev.getMinutes(), prev.getSeconds()).getTime()
-        };
-        if (old.type === 'transfer') {
-          updated.fromWallet = document.getElementById('editFromWallet').value;
-          updated.toWallet = document.getElementById('editToWallet').value;
-          updated.wallet = updated.fromWallet;
-          updated.fee = Math.max(0, Number(document.getElementById('editFee').value || 0));
-          if (updated.fromWallet === updated.toWallet) { showToast('Transfer wallets must differ'); return; }
-        } else {
-          updated.wallet = document.getElementById('editWallet').value;
-        }
-        applyImpact(old, -1);
-        applyImpact(updated, 1);
-        state.transactions[idx] = updated;
-        saveState();
-        document.getElementById('editDialog').close();
-        render(); showToast('Transaction updated');
-      });
-
-      // Filters
-      ['searchInput', 'typeFilter', 'categoryFilter', 'walletFilter', 'dateFrom', 'dateTo'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', render);
-        document.getElementById(id).addEventListener('change', render);
-      });
-      document.getElementById('clearDates').addEventListener('click', () => {
-        document.getElementById('dateFrom').value = '';
-        document.getElementById('dateTo').value = '';
-        render();
-      });
-
-      // Settings controls
-      document.getElementById('settingsBtn').addEventListener('click', () => document.getElementById('settingsDialog').showModal());
-      document.getElementById('closeSettings').addEventListener('click', () => document.getElementById('settingsDialog').close());
-      document.getElementById('themeSelect').addEventListener('change', (e) => { state.theme = e.target.value; saveState(); applyAppearance(); });
-      document.getElementById('paletteSelect').addEventListener('change', (e) => { state.palette = e.target.value; saveState(); applyAppearance(); });
-      document.getElementById('waterIntensitySelect').addEventListener('change', (e) => { state.water = e.target.value; saveState(); applyAppearance(); });
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (state.theme === 'system') applyAppearance(); });
-
-      document.getElementById('sensorToggleBtn').addEventListener('click', async () => {
-        state.sensorsEnabled = !state.sensorsEnabled;
-        saveState();
-        applyAppearance();
-        if (state.sensorsEnabled) await waterEngine.requestMotionPermission();
-      });
-      document.getElementById('calibrateBtn').addEventListener('click', () => waterEngine.calibrate());
-      document.getElementById('soundToggleBtn').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        saveState();
-        applyAppearance();
-        if (state.soundEnabled) playDrop(620);
-        showToast(state.soundEnabled ? 'Ripple sound enabled' : 'Ripple sound muted');
-      });
-
-      // Backup / Restore / CSV
-      const buildBackup = () => JSON.stringify({
-        schemaVersion: 2,
-        exportedAt: new Date().toISOString(),
-        wallets: state.wallets,
-        transactions: state.transactions
-      }, null, 2);
-
-      document.getElementById('previewBackupBtn').addEventListener('click', () => {
-        document.getElementById('backupPreview').value = buildBackup();
-        showToast('Backup JSON preview updated');
-      });
-      document.getElementById('downloadBackupBtn').addEventListener('click', () => {
-        const blob = new Blob([buildBackup()], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = `kwacha-cuban-backup-${toLocalDateKey(Date.now())}.json`;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 800);
-        showToast('JSON backup downloaded');
-      });
-      document.getElementById('restoreBtn').addEventListener('click', () => document.getElementById('restoreFile').click());
-      document.getElementById('restoreFile').addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        e.target.value = '';
-        if (!file) return;
-        try {
-          const parsed = JSON.parse(await file.text());
-          const valid = parsed && parsed.wallets && WALLETS.every((w) => typeof parsed.wallets[w] === 'number') && Array.isArray(parsed.transactions);
-          if (!valid) { showToast('Invalid backup format'); return; }
-          const ok = await confirmAction({ title: 'Restore backup?', message: 'Replace current balances and transactions with this file?', okLabel: 'Restore' });
-          if (!ok) return;
-          const prev = JSON.stringify(state);
-          state = { ...state, wallets: { ...parsed.wallets }, transactions: parsed.transactions };
-          if (!saveState()) {
-            state = JSON.parse(prev);
-            return;
-          }
-          render();
-          showToast('Backup restored');
-        } catch {
-          showToast('Could not parse JSON backup');
-        }
-      });
-      document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        if (!state.transactions.length) { showToast('Nothing to export'); return; }
-        const header = 'Date,Type,Category,Description,Wallet / Route,Amount (MK),Fee (MK)';
-        const rows = state.transactions.map((t) => [
-          toLocalDateKey(t.timestamp), t.type, t.category,
-          `"${String(t.desc || '').replace(/"/g, '""')}"`,
-          t.type === 'transfer' ? `${t.fromWallet} -> ${t.toWallet}` : t.wallet,
-          Number(t.amt || 0), Number(t.fee || 0)
-        ].join(','));
-        const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = `kwacha-cuban-${toLocalDateKey(Date.now())}.csv`;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 800);
-        showToast('CSV exported');
-      });
-
-      // Reset sample data
-      document.getElementById('resetSampleBtn').addEventListener('click', async () => {
-        const ok = await confirmAction({ title: 'Reset sample data?', message: 'Restore default Cash, Airtel Money, and Mpamba balances?', okLabel: 'Reset', danger: false });
-        if (!ok) return;
-        const keep = { theme: state.theme, palette: state.palette, water: state.water, sensorsEnabled: state.sensorsEnabled, soundEnabled: state.soundEnabled };
-        state = { ...createSampleState(), ...keep };
-        saveState(); render(); showToast('Sample data reset');
-      });
-
-      // Updates & Install
-      const banner = document.getElementById('updateBanner');
-      document.getElementById('toggleBannerBtn').addEventListener('click', () => { banner.hidden = !banner.hidden; });
-      document.getElementById('dismissBannerBtn').addEventListener('click', () => { banner.hidden = true; });
-      document.getElementById('reloadBannerBtn').addEventListener('click', () => { banner.hidden = true; showToast('Preview: would activate new sw.js'); });
-      document.getElementById('checkUpdatesBtn').addEventListener('click', () => {
-        document.getElementById('updateStatus').textContent = 'Preview mode · Use “Simulate update” to test banner';
-        banner.hidden = false;
-      });
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        document.getElementById('installBtn').hidden = false;
-      });
-      document.getElementById('installBtn').addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        document.getElementById('installBtn').hidden = true;
-      });
-
-      // Init
-      document.getElementById('appVersion').textContent = APP_VERSION;
-      populateCategories();
-      applyAppearance();
-      setComposeType('expense');
-      render();
-    })();
+      }).catch(()=>{});
+    }
   </script>
 </body>
 </html>
