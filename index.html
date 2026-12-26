@@ -614,8 +614,7 @@
       const combined=[...expenses.map(tx=>({...tx,type:'Expense'})),...income.map(tx=>({...tx,type:'Income'}))].sort((a,b)=>Number(b.timestamp||0)-Number(a.timestamp||0));
       if(!combined.length){showToast('Nothing to export');return}
       const rows=['Description,Type,Wallet,Amount (MK),Date',...combined.map(tx=>[`"${String(tx.desc||'').replace(/"/g,'""')}"`,tx.type,`"${String(tx.wallet||'Cash').replace(/"/g,'""')}"`,Number(tx.amt||0),tx.timestamp?dateKey(tx.timestamp):''].join(','))];
-      const url=URL.createObjectURL(new Blob([rows.join('
-')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
+      const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');
       link.href=url;link.download=`kwacha-cuban-${dateKey(Date.now())}.csv`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);showToast('CSV exported');
     }
 
