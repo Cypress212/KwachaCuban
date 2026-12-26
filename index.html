@@ -87,18 +87,48 @@
     .section-heading h2::after{content:"";display:block;width:28px;height:2px;margin-top:8px;background:var(--gold)}
     button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:2px}
     [hidden]{display:none!important}
-    /* Android high-refresh (60-120Hz+) smooth transitions */
-    .dialog{opacity:0;transform:translateY(8px) scale(.985);transition:opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1),overlay .16s allow-discrete,display .16s allow-discrete}
-    .dialog[open]{opacity:1;transform:translateY(0) scale(1)}
-    @starting-style{.dialog[open]{opacity:0;transform:translateY(8px) scale(.985)}}
-    .dialog::backdrop{background:rgba(16,23,27,.56);opacity:0;transition:opacity .16s ease-out,overlay .16s allow-discrete,display .16s allow-discrete}
+    /* Superb GPU-composited motion (90-120Hz+ tuned) */
+    .dialog{
+      opacity:0;
+      transform:translate3d(0,14px,0) scale(.965);
+      transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),overlay .26s allow-discrete,display .26s allow-discrete;
+      will-change:transform,opacity;
+      contain:layout style paint;
+    }
+    .dialog[open]{opacity:1;transform:translate3d(0,0,0) scale(1)}
+    @starting-style{.dialog[open]{opacity:0;transform:translate3d(0,14px,0) scale(.965)}}
+    .dialog::backdrop{
+      background:rgba(16,23,27,.58);
+      opacity:0;
+      transition:opacity .2s cubic-bezier(.16,1,.3,1),overlay .2s allow-discrete,display .2s allow-discrete;
+    }
     .dialog[open]::backdrop{opacity:1}
     @starting-style{.dialog[open]::backdrop{opacity:0}}
-    @media (hover:hover) and (pointer:fine){.dialog::backdrop{backdrop-filter:blur(3px)}}
-    .wallets>.wallet-grid,.settings-group>.settings-panel{opacity:0;transform:translateY(-4px);transition:opacity .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1)}
-    .wallets[open]>.wallet-grid,.settings-group[open]>.settings-panel{opacity:1;transform:translateY(0)}
-    .icon-btn,.btn,.segmented button,.tx{will-change:transform}
-    .icon-btn:active,.btn:active{transform:scale(.97)}
+    @media (hover:hover) and (pointer:fine){.dialog::backdrop{backdrop-filter:blur(4px)}}
+
+    .wallets,.settings-group{overflow:clip}
+    .wallets>.wallet-grid,.settings-group>.settings-panel{
+      transform-origin:top center;
+      will-change:transform,opacity;
+    }
+    .wallets-heading::after,.settings-group>summary::after{
+      transition:transform .24s cubic-bezier(.34,1.56,.64,1),color .16s ease;
+    }
+    .wallets[open]>.wallets-heading::after,.settings-group[open]>summary::after{
+      transform:rotate(180deg);
+    }
+
+    .icon-btn,.btn,.segmented button{
+      transition:transform .22s cubic-bezier(.34,1.56,.64,1),background-color .14s ease,border-color .14s ease,box-shadow .16s ease;
+      will-change:transform;
+    }
+    .icon-btn:active,.btn:active,.segmented button:active{transform:scale(.95)}
+    .tx{
+      content-visibility:auto;
+      contain-intrinsic-size:auto 66px;
+      transition:transform .18s cubic-bezier(.16,1,.3,1),opacity .18s ease;
+    }
+    .toast{transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.34,1.36,.64,1)}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}#waveCanvas{display:none!important}}
     @media(max-width:800px){.app{padding:16px}.topbar{margin-bottom:18px}.brand p{display:none}.summary,.quick{grid-column:span 12}.summary{grid-template-columns:1.3fr 1fr 1fr}.summary-main{padding:18px}.summary-main strong{font-size:32px}.wallet-grid{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:560px){.brand img{width:42px;height:42px}.brand h1{font-size:17px}.summary{grid-template-columns:1fr 1fr}.summary-main{grid-column:span 2}.metric{border-left:0;border-top:1px solid var(--line)}.metric:last-child{border-left:1px solid var(--line)}.wallet-grid{grid-template-columns:1fr}.wallet{min-height:104px}.form-row,.submit-row{grid-template-columns:1fr}.activity-heading{align-items:flex-start;flex-direction:column}.filters{width:100%;align-items:stretch}.filters select{width:100%}.date-range{display:grid;grid-template-columns:1fr 1fr}.date-range input{width:100%}.date-range .btn{grid-column:1/-1}.tx{grid-template-columns:36px minmax(0,1fr) auto 30px 30px;gap:5px}.tx-main span{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.settings-content{padding:18px}.settings-header{margin:-18px -18px 6px;padding:15px 18px 12px}.setting-row{gap:8px}.setting-row select{width:168px;flex:none}}
@@ -706,6 +736,49 @@
     document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').hidden=true});
     document.getElementById('checkUpdatesBtn').addEventListener('click',checkForUpdates);
     document.getElementById('appVersion').textContent=APP_VERSION;
+
+
+    // Smooth WAAPI disclosure animations for <details> (layout-safe first open)
+    function animateDetails(details, panelSelector){
+      const summary=details.querySelector('summary');
+      const panel=details.querySelector(panelSelector);
+      if(!summary||!panel)return;
+      let anim=null;
+      summary.addEventListener('click',e=>{
+        if(reducedMotion())return;
+        e.preventDefault();
+        if(anim)anim.cancel();
+        const isOpen=details.hasAttribute('open');
+        if(!isOpen){
+          details.setAttribute('open','');
+          panel.style.overflow='hidden';
+          panel.style.height='auto';
+          requestAnimationFrame(()=>{
+            const targetH=panel.scrollHeight;
+            panel.style.height='0px';
+            anim=panel.animate([
+              {height:'0px',opacity:0,transform:'translate3d(0,-6px,0)'},
+              {height:targetH+'px',opacity:1,transform:'translate3d(0,0,0)'}
+            ],{duration:240,easing:'cubic-bezier(0.16, 1, 0.3, 1)'});
+            const finish=()=>{panel.style.height='';panel.style.overflow='';anim=null};
+            anim.onfinish=finish;
+            anim.oncancel=finish;
+          });
+        }else{
+          const startH=panel.scrollHeight;
+          panel.style.overflow='hidden';
+          anim=panel.animate([
+            {height:startH+'px',opacity:1,transform:'translate3d(0,0,0)'},
+            {height:'0px',opacity:0,transform:'translate3d(0,-6px,0)'}
+          ],{duration:190,easing:'cubic-bezier(0.32, 0, 0.67, 1)'});
+          const finish=()=>{details.removeAttribute('open');panel.style.height='';panel.style.overflow='';anim=null};
+          anim.onfinish=finish;
+          anim.oncancel=finish;
+        }
+      });
+    }
+    document.querySelectorAll('details.wallets').forEach(d=>animateDetails(d,'.wallet-grid'));
+    document.querySelectorAll('details.settings-group').forEach(d=>animateDetails(d,'.settings-panel'));
 
     applyPalette();applyTheme(preferredTheme());applyWaveMode(waveMode,false);render();
 
