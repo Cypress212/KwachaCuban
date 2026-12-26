@@ -92,7 +92,6 @@
       opacity:0;
       transform:translate3d(0,14px,0) scale(.965);
       transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1),overlay .26s allow-discrete,display .26s allow-discrete;
-      will-change:transform,opacity;
       contain:layout style paint;
     }
     .dialog[open]{opacity:1;transform:translate3d(0,0,0) scale(1)}
@@ -109,20 +108,18 @@
     .wallets,.settings-group{overflow:clip}
     .wallets>.wallet-grid,.settings-group>.settings-panel{
       transform-origin:top center;
-      will-change:transform,opacity;
     }
     .wallets-heading::after,.settings-group>summary::after{
       transition:transform .24s cubic-bezier(.34,1.56,.64,1),color .16s ease;
     }
     .wallets[open]>.wallets-heading::after,.settings-group[open]>summary::after{
-      transform:rotate(180deg);
+      transform:rotate(45deg);
     }
 
     .icon-btn,.btn,.segmented button{
-      transition:transform .22s cubic-bezier(.34,1.56,.64,1),background-color .14s ease,border-color .14s ease,box-shadow .16s ease;
-      will-change:transform;
+      transition:transform .16s cubic-bezier(0.22, 1, 0.36, 1),background-color .14s ease,border-color .14s ease,box-shadow .14s ease;
     }
-    .icon-btn:active,.btn:active,.segmented button:active{transform:scale(.95)}
+    .icon-btn:active,.btn:active,.segmented button:active{transform:scale(.97)}
     .tx{
       content-visibility:auto;
       contain-intrinsic-size:auto 66px;
@@ -387,7 +384,7 @@
     let lastWaveTime=0,wavePhaseTime=0;
     const anyDialogOpen=()=>Boolean(document.querySelector('dialog[open]'));
     function resizeWaveCanvas(){
-      const dpr=Math.min(window.devicePixelRatio||1,1.5);
+      const dpr=Math.min(window.devicePixelRatio||1,1.25);
       waveCanvas.width=Math.floor(window.innerWidth*dpr);
       waveCanvas.height=Math.floor(window.innerHeight*dpr);
       waveCtx.setTransform(dpr,0,0,dpr,0,0);
@@ -738,7 +735,7 @@
     document.getElementById('appVersion').textContent=APP_VERSION;
 
 
-    // Smooth WAAPI disclosure animations for <details> (layout-safe first open)
+    // Smooth WAAPI disclosure animations for <details> (single-frame, zero stutter)
     function animateDetails(details, panelSelector){
       const summary=details.querySelector('summary');
       const panel=details.querySelector(panelSelector);
@@ -747,30 +744,28 @@
       summary.addEventListener('click',e=>{
         if(reducedMotion())return;
         e.preventDefault();
-        if(anim)anim.cancel();
+        if(anim){anim.cancel();anim=null}
         const isOpen=details.hasAttribute('open');
+        panel.style.overflow='hidden';
         if(!isOpen){
           details.setAttribute('open','');
-          panel.style.overflow='hidden';
           panel.style.height='auto';
-          requestAnimationFrame(()=>{
-            const targetH=panel.scrollHeight;
-            panel.style.height='0px';
-            anim=panel.animate([
-              {height:'0px',opacity:0,transform:'translate3d(0,-6px,0)'},
-              {height:targetH+'px',opacity:1,transform:'translate3d(0,0,0)'}
-            ],{duration:240,easing:'cubic-bezier(0.16, 1, 0.3, 1)'});
-            const finish=()=>{panel.style.height='';panel.style.overflow='';anim=null};
-            anim.onfinish=finish;
-            anim.oncancel=finish;
-          });
+          const targetH=panel.scrollHeight;
+          const keyframes=[
+            {height:'0px',opacity:0,transform:'translate3d(0,-4px,0)'},
+            {height:targetH+'px',opacity:1,transform:'translate3d(0,0,0)'}
+          ];
+          anim=panel.animate(keyframes,{duration:220,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
+          const finish=()=>{panel.style.height='';panel.style.overflow='';anim=null};
+          anim.onfinish=finish;
+          anim.oncancel=finish;
         }else{
           const startH=panel.scrollHeight;
-          panel.style.overflow='hidden';
-          anim=panel.animate([
+          const keyframes=[
             {height:startH+'px',opacity:1,transform:'translate3d(0,0,0)'},
-            {height:'0px',opacity:0,transform:'translate3d(0,-6px,0)'}
-          ],{duration:190,easing:'cubic-bezier(0.32, 0, 0.67, 1)'});
+            {height:'0px',opacity:0,transform:'translate3d(0,-4px,0)'}
+          ];
+          anim=panel.animate(keyframes,{duration:170,easing:'cubic-bezier(0.4, 0, 0.2, 1)'});
           const finish=()=>{details.removeAttribute('open');panel.style.height='';panel.style.overflow='';anim=null};
           anim.onfinish=finish;
           anim.oncancel=finish;
